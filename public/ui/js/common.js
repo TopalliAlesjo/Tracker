@@ -1,0 +1,961 @@
+/*
+# Mantis - a php based bugtracking system
+
+# Copyright 2000 - 2002  Kenzaburo Ito - kenito@300baud.org
+# Copyright 2002 MantisBT Team   - mantisbt-dev@lists.sourceforge.net
+
+# Mantis is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 2 of the License, or
+# (at your option) any later version.
+#
+# Mantis is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with Mantis.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+/**
+ * MantisBT config options.
+ * Initialized in javascript_config.php
+ * @property {string} config.collapse_settings_cookie
+ * @property {string} config.cookie_path
+ * @property {string} config.cookie_domain
+ * @property {string} config.cookie_samesite
+ */
+/* global config */
+
+// global code to determine how to set visibility
+var a = navigator.userAgent.indexOf("MSIE");
+var style_display;
+
+if (a!= -1) {
+	style_display = 'block';
+} else {
+	style_display = 'table-row';
+}
+style_display = 'block';
+
+$(document).ready( function() {
+	$('.collapse-open').show();
+	$('.collapse-closed').hide();
+	$('.collapse-link').click( function(event) {
+		event.preventDefault();
+		var id = $(this).attr('id');
+		var t_pos = id.indexOf('_closed_link' );
+		if( t_pos == -1 ) {
+			t_pos = id.indexOf('_open_link' );
+		}
+		var t_div = id.substring(0, t_pos );
+		ToggleDiv( t_div );
+	});
+
+	/**
+	 * Manage the navbar project menu initializacion and events
+	 * for focus and key presses.
+	 */
+
+	/* initialize the list */
+	var projects_list_options = {
+		valueNames: [ 'project-link' ]
+	};
+	var listprojects = new List('projects-list', projects_list_options);
+	if( listprojects.items.length <= 10 ) {
+		$('#projects-list .projects-searchbox').hide();
+	}
+
+	/**
+	 * Events to manage focus when displaying the dropdown.
+	 * - Focus on the active item to position the scrollable list on that item.
+	 * - If there is no items to show, focus on the search box.
+	 */
+	$(document).on('shown.bs.dropdown', '#dropdown_projects_menu', function() {
+		var li_active = $(this).find('.dropdown-menu li.active a');
+		if( li_active.length ) {
+			li_active.focus();
+		} else {
+			$('#projects-list .search').focus();
+		}
+	});
+
+	/**
+	 * When pressing a key in the search box, targeted at navigating the list,
+	 * switch focus to the list.
+	 * When pressing Escape, close the dropdown.
+	 */
+	$('#projects-list .search').keydown( function(event){
+		switch (event.key) {
+			case 'ArrowDown':
+			case 'ArrowUp':
+			case 'Down':
+			case 'Up':
+			case 'PageDown':
+			case 'PageUp':
+				var list = $('#projects-list .list');
+				if( list.find('li.active').length ) {
+					list.find('li.active a').focus();
+				} else {
+					list.find('li a').first().focus();
+				}
+				break;
+			case 'Escape':
+				$('#dropdown_projects_menu').removeClass('open');
+		}
+	});
+
+	/**
+	 * When pressing a key in the list, which is not targeted at navigating the list,
+	 * for example, typing a string, toggle focus to the search box.
+	 */
+	$('#projects-list .list').keydown( function(event){
+		switch (event.key) {
+			case 'Enter':
+			case 'ArrowDown':
+			case 'ArrowUp':
+			case 'Down':
+			case 'Up':
+			case 'PageDown':
+			case 'PageUp':
+			case 'Home':
+			case 'End':
+				return;
+		}
+		$('#projects-list .search').focus();
+	});
+
+	$('.widget-box').on('shown.ace.widget', function(event) {
+		SetCookie(config.collapse_settings_cookie, $(this).attr('id'), false);
+	}).on('hidden.ace.widget', function(event) {
+		SetCookie(config.collapse_settings_cookie, $(this).attr('id'), true);
+	}).each( function() {
+		// Restore widget collapse state from cookies
+		var t_collapse = GetCookieId(config.collapse_settings_cookie, $(this).attr('id'));
+		if( t_collapse != -1 && $(this).find('> .widget-header a[data-action=collapse]').length ) {
+			t_collapse = ( t_collapse == '1' );
+			if( t_collapse != $(this).hasClass('collapsed') ) {
+
+				var t_icon = $(this).find('> .widget-header a .ace-icon');
+				var t_icon_1 = t_icon.data('icon-hide');
+				if ( !t_icon_1 ) t_icon_1 = 'fa-chevron-up';
+				var t_icon_2 = t_icon.data('icon-show');
+				if ( !t_icon_2 ) t_icon_2 = 'fa-chevron-down';
+
+				if ( t_collapse ) {
+					$(this).addClass('collapsed');
+					t_icon.removeClass(t_icon_1).addClass(t_icon_2);
+				} else {
+					$(this).removeClass('collapsed');
+					t_icon.removeClass(t_icon_2).addClass(t_icon_1);
+				}
+			}
+		}
+	});
+
+	$('#sidebar-btn.sidebar-toggle').on('click', function (event) {
+		var t_sidebar = $(this).closest('.sidebar');
+		SetCookie(config.collapse_settings_cookie, t_sidebar.attr('id'), !t_sidebar.hasClass("menu-min"));
+	}).each( function() {
+		// Restore sidebar collapse state from cookies
+		var t_sidebar = $(this).closest('.sidebar');
+		var t_collapse = GetCookieId(config.collapse_settings_cookie, t_sidebar.attr('id'));
+		if( t_collapse != -1 ) {
+			t_collapse = ( t_collapse == '1' );
+			if( t_collapse != t_sidebar.hasClass('menu-min') ) {
+
+				var t_icon = $(this).find('> .ace-icon');
+				var t_icon_1 = t_icon.data('icon1');
+				if( !t_icon_1 ) t_icon_1 = 'fa-angle-double-left';
+				var t_icon_2 = t_icon.data('icon2');
+				if( !t_icon_2 ) t_icon_2 = 'fa-angle-double-right';
+
+				if ( t_collapse ) {
+					t_sidebar.addClass('menu-min');
+					t_icon.removeClass(t_icon_1).addClass(t_icon_2);
+				} else {
+					t_sidebar.removeClass('menu-min');
+					t_icon.removeClass(t_icon_2).addClass(t_icon_1);
+				}
+			}
+		}		
+	});
+
+	$('input[type=text].typeahead').each(function() {
+		var $this = $(this);
+		$(this).typeahead({
+			minLength: 1,
+			highlight: true
+		}, {
+			source: function (query, undefined, callback) {
+				var params = {};
+				params['field'] = $this[0].id;
+				params['prefix'] = query;
+				$.getJSON('api/rest/index.php/internal/autocomplete', params, function (data) {
+					var results = [];
+					$.each(data, function (i, value) {
+						results.push(value);
+					});
+					callback(results);
+				});
+			}
+		});
+	});
+
+	$('a.dynamic-filter-expander').click(function(event) {
+		event.preventDefault();
+		var fieldID = $(this).attr('id');
+		var filter_id = $(this).data('filter_id');
+		var filter_tmp_id = $(this).data('filter');
+		var targetID = fieldID + '_target';
+		var viewType = $('#filters_form_open input[name=view_type]').val();
+		$('#' + targetID).html('<span class="dynamic-filter-loading">' + translations['loading'] + "</span>");
+		var params = 'view_type=' + viewType + '&filter_target=' + fieldID;
+		if( undefined !== filter_id ) {
+			params += '&filter_id=' + filter_id;
+		}
+		if( undefined !== filter_tmp_id ) {
+			params += '&filter=' + filter_tmp_id;
+		}
+		$.ajax({
+			url: 'return_dynamic_filters.php',
+			data: params,
+			cache: false,
+			context: $('#' + targetID),
+			success: function(html) {
+				$(this).html(html);
+			},
+			error: function(obj,status,error) {
+				$(this).html('<span class="error-msg">' + status + ': ' + error + '</span>');
+			}
+		});
+	});
+
+	$('input.autofocus:first, select.autofocus:first, textarea.autofocus:first').focus();
+
+	var checkAllSelectors = '';
+	$(':checkbox.check_all').each(function() {
+		var baseFieldName = $(this).attr('name').replace(/_all$/, '');
+		if (checkAllSelectors.length > 0) {
+			checkAllSelectors += ', ';
+		}
+		checkAllSelectors += ':checkbox[name="' + baseFieldName + '[]"]';
+	});
+	if (checkAllSelectors.length > 0) {
+		$(checkAllSelectors).click(function() {
+			var fieldName = $(this).attr('name').replace(/\[\]/g, '');
+			var checkedCount = $(this).closest('form').find(':checkbox[name="' + fieldName + '[]"]:checked').length;
+			var totalCount = $(this).closest('form').find(':checkbox[name="' + fieldName + '[]"]').length;
+			var allSelected = checkedCount == totalCount;
+			$(this).closest('form').find(':checkbox[name=' + fieldName + '_all]').prop('checked', allSelected);
+		});
+		$(':checkbox.check_all').click(function() {
+			var baseFieldName = $(this).attr('name').replace(/_all$/, '');
+			$(this).closest('form').find(':checkbox[name="' + baseFieldName + '[]"]').prop('checked', $(this).is(':checked'));
+		});
+	}
+
+	/**
+	 * Prepare a table where the checkboxes range selection has been applied
+	 * Save row and column index in each cell for easier iteration.
+	 * This assumes no rowspan or colspan is used in the area where the ckecboxes are rendered.
+	 */
+	$('table.checkbox-range-selection').each(function(){
+		$(this).find('tr').each( function(row_index){
+			$(this).children('th, td').each(function(col_index){
+				$(this).data('col_index', col_index);
+				$(this).data('row_index', row_index);
+			});
+		});
+	});
+
+	/**
+	 * Enable range selection for checkboxes, inside a container having class "checkbox-range-selection"
+	 * Assumes the bootstrap/ace styled checkboxes:
+	 *		<label>
+	 *			<input type="checkbox" class="ace">
+	 *			<span class="lbl"></span>
+	 *		</label>
+	 */
+	$('.checkbox-range-selection').on('click', 'label', function (e) {
+		if( $(this).children('input:checkbox').length == 0 ) {
+			return;
+		}
+		var jcontainer = $(this).closest('.checkbox-range-selection');
+		var last_clicked = jcontainer.data('checkbox-range-last-clicked');
+		if (!last_clicked) {
+			last_clicked = this;
+		}
+		if (e.shiftKey) {
+			// Because shift-click is triggered in a label/span, some browsers
+			// will activate a text selection. Remove text selection.
+			window.getSelection().removeAllRanges();
+			var cb_label_list = jcontainer.find('label').has('input:checkbox');
+			// The actual input hasn't been changed yet, so we want to set the
+			// opposite value for all the checkboxes
+			var clicked_current_st = $(this).find('input:checkbox').first().prop('checked');
+			// The currently clicked one is also modified, becasue shift-click is not
+			// recognised correctly by the framework. See #25215
+			if( jcontainer.is('table') ) {
+				// Special case for a table container:
+				// we traverse the table cells for a rectangular area
+				var cell_1 = $(this).closest('th, td');
+				var row_1 = cell_1.data('row_index');
+				var col_1 = cell_1.data('col_index');
+				var cell_2 = $(last_clicked).closest('th, td');
+				var row_2 = cell_2.data('row_index');
+				var col_2 = cell_2.data('col_index');
+				var row_start = Math.min(row_1, row_2);
+				var row_end = Math.max(row_1, row_2);
+				var col_start = Math.min(col_1, col_2);
+				var col_end = Math.max(col_1, col_2);
+				for (i = 0 ; i <= cb_label_list.length ; i++) {
+					var it_td = $(cb_label_list[i]).closest('th, td');
+					var it_row = it_td.data('row_index');
+					var it_col = it_td.data('col_index');
+					if(    row_start <= it_row && it_row <= row_end
+						&& col_start <= it_col && it_col <= col_end ) {
+						$(cb_label_list[i]).find('input:checkbox').prop('checked', !clicked_current_st);
+					}
+				}
+			} else {
+				// General case: we traverse the items by their relative index
+				var start = cb_label_list.index(this);
+				var end = cb_label_list.index(last_clicked);
+				var index_start = Math.min(start, end);
+				var index_end = Math.max(start, end);
+				for (i = index_start ; i <= index_end ; i++) {
+					$(cb_label_list[i]).find('input:checkbox').prop('checked', !clicked_current_st);
+				}
+			}
+		}
+		jcontainer.data('checkbox-range-last-clicked', this);
+	});
+
+	$('.bug-jump').find('[name=bug_id]').focus( function() {
+		var bug_label = $('.bug-jump-form').find('[name=bug_label]').val();
+		if( $(this).val() == bug_label ) {
+			$(this).val('');
+			$(this).removeClass('field-default');
+		}
+	});
+	$('.bug-jump').find('[name=bug_id]').blur( function() {
+		var bug_label = $('.bug-jump-form').find('[name=bug_label]').val();
+		if( $(this).val() == '' ) {
+			$(this).val(bug_label);
+			$(this).addClass('field-default');
+		}
+	});
+	$('[name=source_query_id]').change( function() {
+		$(this.form).submit();
+	});
+
+	/* Project selector: auto-switch on select */
+	$('#form-set-project-id').change( function() {
+		$('#form-set-project').submit();
+	});
+	$('#project-selector').children('.button').hide();
+
+	setBugLabel();
+
+	/* Handle standard filter date fields */
+	$(document).on('change', '.js_switch_date_inputs_trigger', function() {
+		$(this).closest('table')
+				.find('select')
+				.prop('disabled', !$(this).prop('checked'));
+	});
+
+	/* Handle custom field of date type */
+	$(document).on('change', 'select[name^=custom_field_][name$=_control]', function() {
+		var table = $(this).closest('table');
+		switch(this.value) {
+			case '2': // between
+				$(table).find("select[name*=_start_year]").prop('disabled', false);
+				$(table).find("select[name*=_start_month]").prop('disabled', false);
+				$(table).find("select[name*=_start_day]").prop('disabled', false);
+				$(table).find("select[name*=_end_year]").prop('disabled', false);
+				$(table).find("select[name*=_end_month]").prop('disabled', false);
+				$(table).find("select[name*=_end_day]").prop('disabled', false);
+				break;
+
+			case '3': // on or before
+			case '4': // before
+			case '5': // on
+			case '6': // after
+			case '7': // on or after
+				$(table).find("select[name*=_start_year]").prop('disabled', false);
+				$(table).find("select[name*=_start_month]").prop('disabled', false);
+				$(table).find("select[name*=_start_day]").prop('disabled', false);
+				$(table).find("select[name*=_end_year]").prop('disabled', true);
+				$(table).find("select[name*=_end_month]").prop('disabled', true);
+				$(table).find("select[name*=_end_day]").prop('disabled', true);
+				break;
+
+			case '0': // any
+			case '1': // none
+			default:
+				$(table).find("select[name*=_start_year]").prop('disabled', true);
+				$(table).find("select[name*=_start_month]").prop('disabled', true);
+				$(table).find("select[name*=_start_day]").prop('disabled', true);
+				$(table).find("select[name*=_end_year]").prop('disabled', true);
+				$(table).find("select[name*=_end_month]").prop('disabled', true);
+				$(table).find("select[name*=_end_day]").prop('disabled', true);
+				break;
+		}
+	});
+
+	$(document).on('change', '#tag_select', function() {
+		var tagSeparator = $('#tag_separator').val();
+		var currentTagString = $('#tag_string').val();
+		var newTagOptionID = $(this).val();
+		var newTag = $('#tag_select option[value=' + newTagOptionID + ']').text();
+		var tagArray = currentTagString.split(tagSeparator);
+		if (tagArray.indexOf(newTag) == -1) {
+			if (currentTagString.length > 0) {
+				$('#tag_string').val(currentTagString + tagSeparator + newTag);
+			} else {
+				$('#tag_string').val(newTag);
+			}
+		}
+		$(this).val(0);
+	});
+
+	$('a.click-url').on("click", function() {
+		$(this).attr("href", $(this).data("url"));
+	});
+
+	$('input[name=private].ace').on("click", function() {
+		if ($(this).is(":checked")){
+			$('textarea[name=bugnote_text]').addClass("bugnote-private");
+		} else {
+			$('textarea[name=bugnote_text]').removeClass("bugnote-private");
+		}
+	});
+
+	/**
+	 * Manage visiblity on hover trigger objects
+	 */
+	if( $('.visible-on-hover-toggle').length ) {
+		$('.visible-on-hover-toggle').hover(
+			function(e){ // handlerIn
+				$(e.currentTarget).find('.visible-on-hover').removeClass('invisible');
+			},
+			function(e){ // handlerOut
+				$(e.currentTarget).find('.visible-on-hover').addClass('invisible');
+			}
+		);
+		$('.visible-on-hover').addClass('invisible');
+	}
+
+	/**
+	 * Enhance tables with sortable columns using list.js
+	 */
+	$('.table-responsive.sortable').each(function(){
+		var jtable = $(this).find('table').first();
+		var ths = jtable.find('thead > tr > th');
+		if( !ths.length ) {
+			// exit if there is no headers
+			return;
+		}
+		var th_count = ths.length
+
+		var trs = jtable.find('tbody > tr');
+		if( trs.length > 1000 ) {
+			// don't run on big tables to avoid perfomance issues in client side
+			return;
+		}
+
+		var options_valuenames = [];
+		var exclude_index = [];
+		ths.each(function(index){
+			if( $(this).hasClass('no-sort') ) {
+				// if the column says no sorting, save this index for later checks and skip
+				exclude_index.push(index);
+				return;
+			}
+			// wrap the contents into a crafted div
+			var new_div = $('<div />').addClass('sort')
+					.attr('data-sort','sortkey_'+index)
+					.attr('role','button')
+					.html($(this).html());
+			$(this).html(new_div);
+
+			options_valuenames.push( { name:'sortkey_'+index, attr:'data-sortval' } );
+		});
+		trs.each(function(){
+			var tds = $(this).children('td');
+			if( tds.length != th_count ) {
+				// exit if different number of cells than headers, possibly colspan, etc
+				return;
+			}
+			tds.each(function(index){
+				if( exclude_index.indexOf(index) >= 0 ) {
+					// if this column was marked as no-sorting, skip.
+					return;
+				}
+				$(this).addClass( 'sortkey_'+index ).attr( 'data-sortval', $(this).text() );
+			});
+		});
+		jtable.find('tbody').addClass('list');
+
+		var listoptions = { valueNames: options_valuenames };
+		var listobject =  new List( this, listoptions );
+		$(this).data('listobject',listobject).data('listoptions',listoptions).addClass('listjs-table');
+	});
+
+	initNoteDrafts();
+	initSessionExpiryWarning();
+
+	/**
+	 * Change status color box's color when a different status is selected.
+	 * To achieve that we need to store the current value in a data attribute,
+	 * to compute the class name to remove in the change event.
+	 */
+	var statusColor = $('#status');
+	// Store current value
+	statusColor.data('prev', statusColor.val());
+	statusColor.change(function () {
+		function getColorClassName (statusCode) {
+			return  'status-' + statusCode + '-fg';
+		}
+
+		var me = $(this);
+		me.siblings('i')
+			.removeClass(getColorClassName(me.data('prev')))
+			.addClass(getColorClassName(me.val()));
+		me.data('prev', me.val());
+	});
+
+	/**
+	 * Adjust footer height based on its content
+	 */
+	var bottom = $('.navbar-fixed-bottom');
+	var bottom_placeholder = $('<div>', {
+		'class': 'col-xs-12',
+		'width': '100%'
+	}).insertBefore(bottom);
+	var footer = $('.footer');
+	var footer_content = $('.footer-content');
+	$(window).on('resize.footer', function() {
+		bottom_placeholder.css('height', parseInt(bottom.height()) + 'px');
+		footer.css('padding-top', parseInt(footer_content.height()) + 'px');
+		}).triggerHandler('resize.footer');
+});
+
+function setBugLabel() {
+	var bug_label = $('.bug-jump-form').find('[name=bug_label]').val();
+	var field = $('.bug-jump').find('[name=bug_id]');
+	if( field.val() == '' ) {
+		field.val(bug_label);
+		field.addClass('field-default');
+	}
+}
+
+
+function configIntOrDefault( p_key, p_default ) {
+	var value = parseInt( config[p_key], 10 );
+	return Number.isFinite( value ) ? value : p_default;
+}
+
+function queryStringValue( p_key ) {
+	var query = window.location.search.substring( 1 );
+	if( !query ) {
+		return null;
+	}
+	var pairs = query.split('&');
+	for( var i = 0; i < pairs.length; i++ ) {
+		var parts = pairs[i].split('=');
+		var key = decodeURIComponent( parts[0] || '' );
+		if( key === p_key ) {
+			return decodeURIComponent( parts[1] || '' );
+		}
+	}
+	return null;
+}
+
+function queryStringRemoveKeys( p_keys ) {
+	if( !window.history || !window.history.replaceState ) {
+		return;
+	}
+	var query = window.location.search.substring( 1 );
+	if( !query ) {
+		return;
+	}
+	var pairs = query.split('&');
+	var nextPairs = [];
+	for( var i = 0; i < pairs.length; i++ ) {
+		if( !pairs[i] ) {
+			continue;
+		}
+		var key = decodeURIComponent( ( pairs[i].split('=')[0] ) || '' );
+		if( p_keys.indexOf( key ) >= 0 ) {
+			continue;
+		}
+		nextPairs.push( pairs[i] );
+	}
+	var newSearch = nextPairs.length ? '?' + nextPairs.join('&') : '';
+	window.history.replaceState( {}, document.title, window.location.pathname + newSearch + window.location.hash );
+}
+
+function noteDraftBuildKey( p_form ) {
+	var userId = p_form.data( 'draft-user-id' ) || '0';
+	var bugId = p_form.data( 'draft-bug-id' ) || '0';
+	var mode = p_form.data( 'draft-mode' ) || 'generic';
+	var noteId = p_form.data( 'draft-note-id' );
+	var key = 'tracker:draft:bugnote:' + userId + ':' + bugId + ':' + mode;
+	if( noteId ) {
+		key += ':' + noteId;
+	}
+	return key;
+}
+
+function noteDraftRead( p_key, p_retentionMs ) {
+	try {
+		var raw = window.localStorage.getItem( p_key );
+		if( !raw ) {
+			return null;
+		}
+		var parsed = JSON.parse( raw );
+		if( !parsed || typeof parsed !== 'object' ) {
+			window.localStorage.removeItem( p_key );
+			return null;
+		}
+		if( parsed.updated_at && Date.now() - parsed.updated_at > p_retentionMs ) {
+			window.localStorage.removeItem( p_key );
+			return null;
+		}
+		return parsed;
+	} catch( e ) {
+		return null;
+	}
+}
+
+function noteDraftWrite( p_key, p_payload, p_maxBytes ) {
+	try {
+		var raw = JSON.stringify( p_payload );
+		if( raw.length > p_maxBytes ) {
+			return false;
+		}
+		window.localStorage.setItem( p_key, raw );
+		return true;
+	} catch( e ) {
+		return false;
+	}
+}
+
+function noteDraftRemove( p_key ) {
+	try {
+		window.localStorage.removeItem( p_key );
+	} catch( e ) {
+		// Ignore storage errors.
+	}
+}
+
+function noteDraftApplyPayload( p_form, p_payload ) {
+	var noteField = p_form.find( p_form.data( 'draft-field-selector' ) ).first();
+	if( noteField.length ) {
+		noteField.val( p_payload.text || '' );
+	}
+
+	var privateSelector = p_form.data( 'draft-private-selector' );
+	var privateField = privateSelector ? p_form.find( privateSelector ).first() : $();
+	if( privateField.length && privateField.attr( 'type' ) === 'checkbox' ) {
+		privateField.prop( 'checked', !!p_payload.private );
+		if( !!p_payload.private ) {
+			$( 'textarea[name=bugnote_text]' ).addClass( 'bugnote-private' );
+		} else {
+			$( 'textarea[name=bugnote_text]' ).removeClass( 'bugnote-private' );
+		}
+	}
+
+	var timeSelector = p_form.data( 'draft-time-selector' );
+	var timeField = timeSelector ? p_form.find( timeSelector ).first() : $();
+	if( timeField.length ) {
+		timeField.val( p_payload.time_tracking || '' );
+	}
+}
+
+function noteDraftSelectorList( p_form ) {
+	var selectors = [];
+	var noteSelector = String( p_form.data( 'draft-field-selector' ) || '' );
+	var privateSelector = String( p_form.data( 'draft-private-selector' ) || '' );
+	var timeSelector = String( p_form.data( 'draft-time-selector' ) || '' );
+
+	if( noteSelector ) {
+		selectors.push( noteSelector );
+	}
+	if( privateSelector ) {
+		selectors.push( privateSelector );
+	}
+	if( timeSelector ) {
+		selectors.push( timeSelector );
+	}
+
+	return selectors.join( ',' );
+}
+
+function noteDraftBanner( p_form, p_message ) {
+	var banner = $( '<div class="note-draft-banner"></div>' ).text( p_message );
+	p_form.before( banner );
+	return banner;
+}
+
+function initNoteDrafts() {
+	if( !window.localStorage ) {
+		return;
+	}
+
+	var intervalMs = configIntOrDefault( 'note_draft_autosave_interval_ms', 2000 );
+	var retentionHours = configIntOrDefault( 'note_draft_retention_hours', 24 * 7 );
+	var maxBytes = configIntOrDefault( 'note_draft_max_bytes', 65535 );
+	var retentionMs = retentionHours * 60 * 60 * 1000;
+
+	$( 'form[data-note-draft="1"]' ).each( function() {
+		var form = $( this );
+		var noteField = form.find( form.data( 'draft-field-selector' ) ).first();
+		if( !noteField.length ) {
+			return;
+		}
+
+		var draftKey = noteDraftBuildKey( form );
+		var clearRequested = String( form.data( 'draft-clear' ) || '' ) === '1' || queryStringValue( 'note_draft_clear' ) === '1';
+		var restoreRequested = String( form.data( 'draft-restore' ) || '' ) === '1' || queryStringValue( 'note_draft_restore' ) === '1';
+
+		if( clearRequested ) {
+			noteDraftRemove( draftKey );
+			queryStringRemoveKeys( [ 'note_draft_clear' ] );
+		}
+
+		var saveDraft = function() {
+			var privateSelector = form.data( 'draft-private-selector' );
+			var timeSelector = form.data( 'draft-time-selector' );
+			var privateField = privateSelector ? form.find( privateSelector ).first() : $();
+			var timeField = timeSelector ? form.find( timeSelector ).first() : $();
+			var payload = {
+				text: noteField.val() || '',
+				private: privateField.length ? !!privateField.prop( 'checked' ) : false,
+				time_tracking: timeField.length ? ( timeField.val() || '' ) : '',
+				updated_at: Date.now(),
+				version: 1
+			};
+			noteDraftWrite( draftKey, payload, maxBytes );
+		};
+
+		var discardDraft = function() {
+			noteDraftRemove( draftKey );
+		};
+
+		var restoreDraft = function() {
+			var payload = noteDraftRead( draftKey, retentionMs );
+			if( payload ) {
+				noteDraftApplyPayload( form, payload );
+			}
+		};
+
+		this.saveDraft = saveDraft;
+		this.restoreDraft = restoreDraft;
+		this.discardDraft = discardDraft;
+
+		var draft = noteDraftRead( draftKey, retentionMs );
+		if( draft ) {
+			var formHasContent = String( noteField.val() || '' ).trim().length > 0;
+			var shouldOfferDraft = restoreRequested || !formHasContent;
+			if( shouldOfferDraft ) {
+			var bannerMessage = restoreRequested
+				? translate( 'Bozza nota trovata dopo timeout sessione.' )
+				: translate( 'Bozza nota disponibile.' );
+			var banner = noteDraftBanner( form, bannerMessage );
+			var restoreButton = $( '<button type="button" class="btn btn-warning btn-sm"></button>' ).text( translate( 'Ripristina' ) );
+			var discardButton = $( '<button type="button" class="btn btn-default btn-secondary btn-sm"></button>' ).text( translate( 'Scarta' ) );
+			restoreButton.on( 'click', function() {
+				noteDraftApplyPayload( form, draft );
+				banner.remove();
+				queryStringRemoveKeys( [ 'note_draft_restore' ] );
+			} );
+			discardButton.on( 'click', function() {
+				discardDraft();
+				banner.remove();
+				queryStringRemoveKeys( [ 'note_draft_restore' ] );
+			} );
+			banner.append( restoreButton ).append( discardButton );
+		}
+		}
+
+		var throttleTimer = null;
+		var draftSelectorList = noteDraftSelectorList( form );
+		if( draftSelectorList ) {
+			form.on( 'input change', draftSelectorList, function() {
+				if( throttleTimer ) {
+					window.clearTimeout( throttleTimer );
+				}
+				throttleTimer = window.setTimeout( saveDraft, intervalMs );
+			} );
+		}
+
+		form.on( 'submit', function() {
+			saveDraft();
+		} );
+	} );
+}
+
+function initSessionExpiryWarning() {
+	var warningAfterSeconds = configIntOrDefault( 'session_expiry_warning_seconds', 0 );
+	if( warningAfterSeconds <= 0 ) {
+		return;
+	}
+
+	var noteForms = $( 'form[data-note-draft="1"]' );
+	if( !noteForms.length ) {
+		return;
+	}
+
+	var keepAliveUrl = config['session_keepalive_url'] || 'session_keepalive.php';
+	var warningShown = false;
+	var lastActivityAt = Date.now();
+
+	var markActivity = function() {
+		lastActivityAt = Date.now();
+		if( warningShown ) {
+			$( '.session-expiry-banner' ).remove();
+			warningShown = false;
+		}
+	};
+
+	$( document ).on( 'keydown mousedown input touchstart', markActivity );
+
+	window.setInterval( function() {
+		if( warningShown ) {
+			return;
+		}
+
+		if( Date.now() - lastActivityAt < warningAfterSeconds * 1000 ) {
+			return;
+		}
+
+		warningShown = true;
+		var banner = $( '<div class="session-expiry-banner"></div>' )
+			.text( translate( 'Sessione probabilmente in scadenza. Salva o rinnova la sessione.' ) );
+		var keepAliveButton = $( '<button type="button" class="btn btn-info btn-sm"></button>' ).text( translate( 'Mantieni sessione attiva' ) );
+		keepAliveButton.on( 'click', function() {
+			$.ajax( {
+				url: keepAliveUrl,
+				method: 'GET',
+				cache: false
+			} ).always( function() {
+				markActivity();
+			} );
+		} );
+		banner.append( keepAliveButton );
+		noteForms.first().before( banner );
+	}, 15000 );
+}
+
+/*
+ * String manipulation
+ */
+function Trim( p_string ) {
+	if (typeof p_string != "string") {
+		return p_string;
+	}
+
+	var t_string = p_string;
+	var t_ch = '';
+
+	// Trim beginning spaces
+
+	t_ch = t_string.substring( 0, 1 );
+	while ( t_ch == " " ) {
+		t_string = t_string.substring( 1, t_string.length );
+		t_ch = t_string.substring( 0, 1 );
+	}
+
+	// Trim trailing spaces
+
+	t_ch = t_string.substring( t_string.length-1, t_string.length );
+	while ( t_ch == " " ) {
+		t_string = t_string.substring( 0, t_string.length-1 );
+		t_ch = t_string.substring( t_string.length-1, t_string.length );
+	}
+
+	return t_string;
+}
+
+/*
+ * Cookie functions
+ */
+function GetCookie( p_cookie ) {
+	var t_cookies = document.cookie.split(';');
+	for( var i in t_cookies ) {
+		var t_cookie = t_cookies[i].split('=');
+		if ( Trim( t_cookie[0] ) == p_cookie ) {
+			return t_cookie[1].split('|');
+		}
+	}
+
+	return -1;
+}
+
+function SetCookie( p_cookie, p_id, p_value ) {
+	var t_expires = new Date();
+	t_expires.setTime(t_expires.getTime() + (365 * 24 * 60 * 60 * 1000));
+
+	var t_new_cookies = new Array();
+	var t_cookies = GetCookie(p_cookie);
+	if( t_cookies != -1 ) {
+		for( var i in t_cookies ) {
+			if ( t_cookies[i].indexOf(p_id + ':') != 0 ) {
+				t_new_cookies.push(t_cookies[i]);
+			}
+		}
+	}
+	t_new_cookies.push(p_id + ':' + (p_value ? '1' : '0'));
+
+	document.cookie = p_cookie + "=" + t_new_cookies.join('|') +
+		"; expires=" + t_expires.toUTCString() +
+		( config.cookie_domain ? "; domain=" + config.cookie_domain : '' ) +
+		"; path=" + config.cookie_path +
+		"; samesite=" + config.cookie_samesite;
+}
+
+function GetCookieId( p_cookie, p_id ) {
+	var t_cookies = GetCookie(p_cookie);
+	if( t_cookies != -1 ) {
+		for( var i in t_cookies ) {	
+			if( t_cookies[i].indexOf(p_id + ':') == 0 ) {
+				return t_cookies[i].at(p_id.length + 1);
+			}
+		}
+	}
+
+	return -1;
+}
+
+function ToggleDiv( p_div ) {
+	var t_open_div = '#' + p_div + "_open";
+	var t_closed_div = '#' + p_div + "_closed";
+	var t_open_display = $(t_open_div).css('display');
+	$(t_open_div).toggle();
+
+	if( $(t_closed_div).length ) {
+		$(t_closed_div).toggle();
+	}
+
+	SetCookie( config.collapse_settings_cookie, p_div, ( t_open_display == "none" )	);
+}
+
+function setDisplay(idTag, state)
+{
+	if(!document.getElementById(idTag)) alert('SetDisplay(): id '+idTag+' is empty');
+	// change display visibility
+	if ( state != 0 ) {
+		document.getElementById(idTag).style.display = style_display;
+	} else {
+		document.getElementById(idTag).style.display = 'none';
+	}
+}
+
+function toggleDisplay(idTag)
+{
+	setDisplay( idTag, (document.getElementById(idTag).style.display == 'none')?1:0 );
+}

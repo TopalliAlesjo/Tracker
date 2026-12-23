@@ -1,0 +1,82 @@
+html[data-theme] { background: var(--ui-bg); scroll-padding-top: 80px; }
+html[data-theme] body {
+	background: var(--ui-bg);
+	color: var(--ui-text);
+	font-family: var(--ui-font);
+	font-size: 15.5px;
+	line-height: 1.55;
+}
+/* These two legacy Ace declarations are themselves !important. */
+html[data-theme] .skin-3 .main-container::before,
+html[data-theme] body.light-login { background: var(--ui-bg) !important; }
+html[data-theme] .main-container { padding-top: var(--ui-header-height); }
+html[data-theme] .main-content, html[data-theme] .page-content { background: var(--ui-bg); }
+html[data-theme] .page-content { padding: 24px 24px 40px; }
+html[data-theme] .page-header { border-color: var(--ui-border); padding-bottom: 20px; }
+html[data-theme] h1, html[data-theme] h2, html[data-theme] h3,
+html[data-theme] h4, html[data-theme] h5, html[data-theme] h6 {
+	color: var(--ui-text);
+	font-family: var(--ui-font);
+	font-weight: 600;
+	letter-spacing: -.025em;
+}
+html[data-theme] h1, html[data-theme] .page-header h1 { font-size: 27px; }
+html[data-theme] h2 { font-size: 23px; }
+html[data-theme] h3 { font-size: 20px; }
+html[data-theme] h4 { font-size: 18px; }
+html[data-theme] a { color: var(--ui-primary); }
+html[data-theme] a:hover { color: var(--ui-link-hover); }
+html[data-theme] a:focus-visible, html[data-theme] button:focus-visible,
+html[data-theme] input:focus-visible, html[data-theme] select:focus-visible,
+html[data-theme] textarea:focus-visible, html[data-theme] [tabindex]:focus-visible {
+	outline: 2px solid var(--ui-focus);
+	outline-offset: 2px;
+}
+/* Text inputs match :focus-visible even after a click; respect the actual input method. */
+html[data-theme][data-input-method="pointer"] :focus,
+html[data-theme][data-input-method="pointer"] input.ace:focus + .lbl::before { outline: none !important; }
+html[data-theme] #sidebar a:focus-visible,
+html[data-theme] #sidebar [tabindex]:focus-visible { outline-color: #fff; }
+html[data-theme] hr { border-color: var(--ui-border); }
+html[data-theme] .footer .footer-inner .footer-content {
+	border-color: var(--ui-border); background: var(--ui-bg); color: var(--ui-muted);
+}
+html[data-theme] .footer .footer-inner { left: var(--ui-sidebar-width); }
+html[data-theme] .sidebar.menu-min ~ .footer .footer-inner { left: var(--ui-sidebar-mini); }
+html[data-theme] .breadcrumbs {
+	background: var(--ui-surface); border-color: var(--ui-border);
+	min-height: 45px; padding: 4px 24px; line-height: 36px;
+	display: flex; align-items: center; gap: 0 16px;
+}
+html[data-theme] .breadcrumb { margin: 0; min-width: 0; }
+html[data-theme] .breadcrumb, html[data-theme] .breadcrumb > li,
+html[data-theme] .nav-recent { color: var(--ui-muted); font-size: 13.5px; }
+html[data-theme] .nav-recent { position: static; float: none; margin: 0 196px 0 auto; line-height: 34px; }
+html[data-theme] .nav-search { top: 50%; transform: translateY(-50%); right: 24px; }
+html[data-theme] #nav-search .nav-search-input {
+	border-color: var(--ui-border); border-radius: 7px; height: 34px;
+	padding-inline: 32px 10px; width: 180px;
+}
+html[data-theme] .nav-search .nav-search-icon {
+	top: 0; bottom: 0; inset-inline-start: 11px; height: 34px;
+	display: flex; align-items: center; line-height: 1; color: var(--ui-muted);
+}
+html[data-theme] .logo-image, html[data-theme] .login-logo img {
+	max-width: min(240px, 100%); max-height: 80px; width: auto; height: auto; object-fit: contain;
+}
+html[data-theme] .login-logo { margin: 0 auto 24px; text-align: center; }
+html[data-theme] .login-layout .main-container { padding-top: 6vh; }
+html[data-theme] .login-layout .main-content { margin: 0; }
+html[data-theme] .login-layout .login-container { max-width: 440px; margin: 0 auto; }
+html[data-theme] .login-layout .widget-box {
+	background: var(--ui-surface); border: 1px solid var(--ui-border);
+	border-radius: 16px; box-shadow: var(--ui-shadow); padding: 0; overflow: hidden;
+}
+html[data-theme] .login-layout .widget-box .widget-main { padding: 32px; background: var(--ui-surface); }
+html[data-theme] .login-layout .widget-box .toolbar {
+	background: var(--ui-subtle); border-top: 1px solid var(--ui-border); padding: 14px 24px;
+}
+html[data-theme] .login-layout .header { color: var(--ui-text); border-color: var(--ui-border); padding-bottom: 16px; }
+html[data-theme] .login-layout .theme-toggle { position: fixed; top: 20px; right: 24px; z-index: 20; }
+html[data-theme] .login-layout .position-relative { margin-top: 24px; }
+:root[data-theme="dark"] .login-layout .logo-image { background: #f7f9fc; padding: 12px 18px; border-radius: 12px; }

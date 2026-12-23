@@ -1,0 +1,2 @@
+{{-- changelog_print_issue / roadmap_print_issue --}}
+<i class="fa fa-square fa-status-box status-{{ $ticket->status_id }}-fg" title="{{ $ticket->status->label() }}"></i> <a href="{{ route('tickets.show', $ticket) }}">{{ $ticket->displayId() }}</a>: @if ($ticket->category)<span class="label label-light"><strong>[{{ $ticket->category->name }}]</strong> </span> @endif{{ $ticket->summary }}@if ($ticket->handler) ({{ \App\Support\Ui\TicketUi::userLink($ticket->handler) }})@endif

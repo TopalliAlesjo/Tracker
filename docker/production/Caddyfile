@@ -1,0 +1,52 @@
+{
+	admin off
+	persist_config off
+	skip_install_trust
+	log {
+		level WARN
+	}
+	servers {
+		# Solo dietro un altro proxy: da chi accettare l'indirizzo vero del visitatore.
+		trusted_proxies static {$TRUSTED_PROXIES:127.0.0.1/32}
+		trusted_proxies_strict
+	}
+}
+
+(tracker) {
+	root * /app/public
+	encode zstd gzip
+	request_body {
+		max_size 12MB
+	}
+	header -Server
+
+	@hidden path */.*
+	respond @hidden 404
+
+	# I file con «?v=» cambiano indirizzo a ogni versione: il browser li tiene per sempre.
+	@versioned {
+		path *.css *.js
+		query v=*
+	}
+	header @versioned Cache-Control "public, max-age=31536000, immutable"
+	@assets path /images/* *.woff *.woff2 *.ttf /favicon.ico
+	header @assets Cache-Control "public, max-age=604800"
+
+	php_fastcgi unix//tmp/php-fpm.sock {
+		env REMOTE_ADDR {client_ip}
+	}
+	file_server {
+		precompressed zstd gzip
+	}
+}
+
+# Un dominio = HTTPS automatico (Let's Encrypt); «:80» = dietro un altro proxy.
+{$SITE_ADDRESS::80} {
+	import tracker
+}
+
+# Solo per il controllo di salute, interno al contenitore.
+http://:2080 {
+	bind 127.0.0.1
+	import tracker
+}

@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 400, 'title' => __('Indirizzo non valido'), 'text' => __('Il collegamento è incompleto o rovinato. Aprilo di nuovo dalla pagina di partenza oppure torna al riepilogo.')])

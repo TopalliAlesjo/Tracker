@@ -1,0 +1,18 @@
+# MySQL per un server piccolo: stessa sicurezza dei dati, meno memoria.
+[mysqld]
+# Memoria per i dati: con molti dati e RAM libera, alzala (è la voce che conta di più).
+innodb_buffer_pool_size = 128M
+innodb_log_buffer_size = 8M
+performance_schema = OFF
+max_connections = 40
+table_open_cache = 400
+table_definition_cache = 400
+thread_cache_size = 8
+tmp_table_size = 16M
+max_heap_table_size = 16M
+temptable_max_ram = 64M
+# Il registro binario serve solo a repliche e ripristini a un istante preciso.
+skip-log-bin
+mysqlx = OFF
+skip-name-resolve
+character-set-server = utf8mb4

@@ -1,0 +1,40 @@
+html[data-theme] #view-issue-page .widget-box:first-child > .widget-header .widget-title { font-size: 19px; }
+html[data-theme] #view-issue-page .bug-header th { font-size: 13.5px; padding-top: 14px; padding-bottom: 4px; border-bottom: 0; }
+html[data-theme] #view-issue-page .bug-header-data td { background: var(--ui-subtle); padding-top: 4px; padding-bottom: 16px; border-top: 0; font-weight: 600; }
+html[data-theme] #view-issue-page td.bug-id { color: var(--ui-primary); font-variant-numeric: tabular-nums; }
+html[data-theme] #view-issue-page td.bug-summary { font-size: 17px; font-weight: 600; color: var(--ui-text); }
+html[data-theme] #view-issue-page td.bug-description,
+html[data-theme] #view-issue-page td.bug-steps-to-reproduce,
+html[data-theme] #view-issue-page td.bug-additional-information { padding-top: 16px; padding-bottom: 16px; line-height: 1.7; }
+html[data-theme] #view-issue-page .top-buttons > td,
+html[data-theme] #view-issue-page .bottom-buttons > td { background: var(--ui-surface); padding: 14px; }
+/* Both action bars use the same structure; each button/select pair stays together. */
+html[data-theme] #view-issue-page .issue-actions {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+html[data-theme] #view-issue-page .issue-actions::before,
+html[data-theme] #view-issue-page .issue-actions::after { display: none; }
+html[data-theme] #view-issue-page .issue-actions > div { padding-right: 0; max-width: 100%; }
+html[data-theme] #view-issue-page .issue-actions form {
+	display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin: 0; max-width: 100%;
+}
+html[data-theme] #view-issue-page .issue-actions input[type="submit"] { flex-shrink: 0; }
+html[data-theme] #view-issue-page .issue-actions select,
+html[data-theme] #view-issue-page .issue-actions .select2-container { min-width: 140px; max-width: 250px; }
+/* Keep each header label visually paired with its value. */
+html[data-theme] #view-issue-page .bug-header > th:not(:last-child),
+html[data-theme] #view-issue-page .bug-header-data > td:not(:last-child) { border-inline-end: 1px solid var(--ui-border); }
+html[data-theme] #relationships select.relationship-type { width: 180px; }
+html[data-theme] #relationships input[name="dest_bug_id"] { width: 130px; }
+/* Preserve the configured status color as a narrow swatch; keep labels readable in either scheme. */
+html[data-theme] td[class*="status-"], html[data-theme] span[class*="status-"] { background-image: linear-gradient(to right, transparent 4px, var(--ui-surface) 4px); color: var(--ui-text); }
+html[data-theme] #view-issue-page td.bug-status { background-image: none; }
+html[data-theme] .bug-attachments { background: transparent; color: var(--ui-text); }
+html[data-theme] .bug-attachments > ul > li { border: 1px solid var(--ui-border); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+html[data-theme] .bug-attachment-preview-image img { max-width: 100%; height: auto; border-radius: 6px; }
+html[data-theme] .bug-attachment-preview-text { overflow: auto; }
+html[data-theme] #filter .widget-main { background: var(--ui-surface); }
+html[data-theme] #filter .filter-link { font-size: 13.5px; }
+html[data-theme] .changelog, html[data-theme] .roadmap { color: var(--ui-text); }
+html[data-theme] .progress { background: var(--ui-hover); border-radius: 8px; box-shadow: none; }
+html[data-theme] .progress-bar { background: var(--ui-accent); color: var(--ui-surface); box-shadow: none; }

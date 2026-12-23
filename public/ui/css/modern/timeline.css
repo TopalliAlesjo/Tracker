@@ -1,0 +1,48 @@
+/* Existing activity rows, event order, links, forms and permission checks are retained. */
+html[data-theme] #bugnotes .activity-timeline { display: block; border: 0; padding: 20px 20px 4px; }
+html[data-theme] #bugnotes .activity-timeline > tbody { display: block; position: relative; }
+html[data-theme] #bugnotes .activity-timeline tr.spacer { display: none; }
+html[data-theme] #bugnotes .activity-timeline td { white-space: normal; }
+/* The marker and connector share one axis. Each connector ends at the next
+ * marker, so there is no dangling line before the first or after the last note. */
+html[data-theme] #bugnotes tr.bugnote {
+	--activity-axis: 16px; --activity-center: 18px; --activity-dot: 18px;
+	display: grid; grid-template-columns: minmax(180px, 25%) minmax(0, 1fr);
+	gap: 16px; position: relative; padding: 0 0 24px; padding-inline-start: 44px;
+	background: transparent; scroll-margin-top: 85px;
+}
+html[data-theme] #bugnotes tr.bugnote::before {
+	content: ""; position: absolute; z-index: 1;
+	inset-inline-start: calc(var(--activity-axis) - var(--activity-dot) / 2);
+	top: calc(var(--activity-center) - var(--activity-dot) / 2);
+	width: var(--activity-dot); height: var(--activity-dot); box-sizing: border-box;
+	border-radius: 50%; background: var(--ui-primary); border: 3px solid var(--ui-surface);
+}
+html[data-theme] #bugnotes tr.bugnote:has(~ tr.bugnote)::after {
+	content: ""; position: absolute; inset-inline-start: calc(var(--activity-axis) - 1px);
+	top: var(--activity-center); bottom: calc(0px - var(--activity-center));
+	width: 2px; background: var(--ui-border);
+}
+html[data-theme] #bugnotes .bugnote > td.category {
+	display: block; padding: 2px 0; border: 0; background: transparent !important; color: var(--ui-muted);
+}
+html[data-theme] #bugnotes .bugnote > td.category > .pull-left { float: none !important; }
+html[data-theme] #bugnotes .bugnote > td.category p { line-height: 1.7; font-size: 13.5px; }
+html[data-theme] #bugnotes .bugnote > td.category p:first-child a { color: var(--ui-text); font-size: 14.5px; font-weight: 600; }
+html[data-theme] #bugnotes .bugnote .avatar { width: 32px; height: 32px; border-radius: 50%; }
+html[data-theme] .activity-avatar {
+	display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+	border-radius: 50%; background: var(--ui-accent-soft); color: var(--ui-primary); font-size: 13.5px; font-weight: 600; margin-bottom: 6px;
+}
+html[data-theme] #bugnotes .bugnote > td.bugnote-note,
+html[data-theme] #bugnotes .bugnote > td.bugnote-private {
+	display: flex; width: auto; min-height: 110px; background: transparent; color: var(--ui-text);
+	border: 0; padding: 0; line-height: 1.7; overflow-wrap: anywhere;
+}
+html[data-theme] #bugnotes .activity-note-content { flex: 1; min-width: 0; padding: 16px 18px; border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-subtle); }
+html[data-theme] #bugnotes .bugnote > td.bugnote-private { background: transparent !important; }
+html[data-theme] #bugnotes .bugnote-private > .activity-note-content { background: var(--ui-warning-bg); border-inline-start: 3px solid var(--ui-warning); }
+html[data-theme] #bugnotes .bugnote .visible-on-hover { visibility: visible; opacity: 1; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+html[data-theme] #bugnotes .bugnote .visible-on-hover .btn { font-size: 12px; padding: 3px 7px; min-height: 26px; }
+html[data-theme] #bugnotes tr.bugnotes-empty { display: block; position: relative; padding-bottom: 16px; }
+html[data-theme] #bugnotes tr.bugnotes-empty td { display: block; padding: 20px; color: var(--ui-muted); border: 0; }

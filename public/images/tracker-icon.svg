@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tracker">
+<style>.t{fill:#141414}.s{fill:#ffffff}@media (prefers-color-scheme:dark){.t{fill:#ffffff}.s{fill:#141414}}</style>
+<rect width="64" height="64" rx="14" class="t"/>
+<g transform="rotate(0 32 32)"><path d="M32 7V32L22.5 22.5Z" fill="#e11d2e"/><path d="M32 7V32L41.5 22.5Z" class="s"/></g><g transform="rotate(90 32 32)"><path d="M32 7V32L22.5 22.5Z" fill="#e11d2e"/><path d="M32 7V32L41.5 22.5Z" class="s"/></g><g transform="rotate(180 32 32)"><path d="M32 7V32L22.5 22.5Z" fill="#e11d2e"/><path d="M32 7V32L41.5 22.5Z" class="s"/></g><g transform="rotate(270 32 32)"><path d="M32 7V32L22.5 22.5Z" fill="#e11d2e"/><path d="M32 7V32L41.5 22.5Z" class="s"/></g>
+</svg>

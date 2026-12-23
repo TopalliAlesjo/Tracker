@@ -1,0 +1,170 @@
+/*
+ * Gestisci: stile comune delle pagine di amministrazione (componenti x-admin.*).
+ * Regola delle distanze: 8px tra controlli, 16px tra campi, 20px dentro e tra i riquadri.
+ * Le distanze si danno con "gap" sul contenitore, mai con spazi o margini sui singoli pulsanti.
+ */
+.adm { display: flex; flex-direction: column; gap: 20px; font-size: 15px; color: var(--ui-text); }
+.adm > * { margin: 0; min-width: 0; }
+html[data-theme] .adm h1, html[data-theme] .adm h2, html[data-theme] .adm h3 { margin: 0; color: var(--ui-text); letter-spacing: -.01em; }
+.adm p { margin: 0; line-height: 1.55; }
+.adm .btn:has(> .fa) { display: inline-flex; align-items: center; gap: 7px; }
+.adm .btn > .fa { margin: 0; }
+.adm .btn.adm-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; min-width: 34px; padding: 0; }
+.adm .btn.adm-icon-btn > .fa { margin: 0; }
+.adm .alert { margin: 0; }
+.adm .form-inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Menu */
+.adm-nav { display: flex; flex-wrap: wrap; gap: 12px 0; padding: 12px 10px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); }
+.adm-nav-group { padding: 0 8px; border-left: 1px solid var(--ui-border); }
+.adm-nav-group:first-child { border-left: 0; }
+.adm-nav-label { display: block; padding: 0 8px 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ui-muted); }
+.adm-nav ul { display: flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 0; list-style: none; }
+html[data-theme] .adm-nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 8px; border-radius: var(--ui-control-radius); color: var(--ui-text); font-size: 14px; font-weight: 500; white-space: nowrap; text-decoration: none; }
+.adm-nav a > .fa { color: var(--ui-muted); }
+.adm-nav a:hover { background: var(--ui-hover); }
+html[data-theme] .adm-nav a.is-active { background: var(--ui-accent-soft); color: var(--ui-primary); }
+.adm-nav a.is-active > .fa { color: inherit; }
+
+/* Testata della pagina */
+.adm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 4px 4px 0; }
+.adm-head-text { flex: 1 1 420px; min-width: 0; }
+html[data-theme] .adm-head h1 { font-size: 24px; font-weight: 700; line-height: 1.3; }
+.adm-head p { margin-top: 6px; max-width: 78ch; color: var(--ui-muted); }
+.adm-back { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 10px; color: var(--ui-accent); font-size: 14px; font-weight: 500; }
+.adm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.adm-actions > form { margin: 0; }
+.adm-spacer { flex: 1; }
+
+/* Riquadri */
+.adm-card { border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); box-shadow: var(--ui-shadow); }
+.adm-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 16px 20px; border-bottom: 1px solid var(--ui-border); }
+.adm-card-head > div:first-child { flex: 1 1 260px; min-width: 0; }
+html[data-theme] .adm-card-head h2 { font-size: 17px; font-weight: 600; line-height: 1.4; }
+.adm-card-head h2 > .fa { margin-right: 6px; color: var(--ui-accent); }
+.adm-card-head h2 > .fa.fa-exclamation-triangle { color: var(--ui-warning); }
+.adm-card-head p { margin-top: 4px; font-size: 14px; color: var(--ui-muted); }
+.adm-card-body { padding: 20px; }
+.adm-card-body.is-flush { padding: 0; overflow: hidden; border-radius: 0 0 11px 11px; }
+.adm-card-body.is-flush:first-child { border-radius: 11px; }
+.adm-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--ui-border); background: var(--ui-subtle); border-radius: 0 0 11px 11px; }
+.adm-count { display: inline-block; min-width: 24px; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: var(--ui-hover); color: var(--ui-muted); font-size: 13px; font-weight: 600; text-align: center; }
+.adm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.adm-split { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.adm-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+/* Filtri sopra un elenco */
+.adm-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--ui-border); }
+.adm-toolbar input[type="text"], .adm-toolbar input[type="search"] { flex: 1 1 260px; max-width: 420px; }
+
+/* Segmenti: scelta tra poche viste o filtri */
+.adm-segments { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-subtle); }
+.adm-segments button, .adm-segments a { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--ui-muted); font-size: 14px; font-weight: 500; text-decoration: none; }
+.adm-segments button:hover, .adm-segments a:hover { color: var(--ui-text); background: var(--ui-hover); }
+.adm-segments .is-active, .adm-segments [aria-selected="true"], .adm-segments [aria-pressed="true"] { background: var(--ui-surface); color: var(--ui-primary); font-weight: 600; box-shadow: 0 0 0 1px var(--ui-border); }
+
+/* Moduli */
+.adm-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 20px; }
+.adm-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.adm-field.is-wide { grid-column: 1 / -1; }
+.adm-field > label, .adm-field-label { margin: 0; font-size: 14px; font-weight: 600; color: var(--ui-text); }
+.adm-field .required { color: var(--ui-danger); }
+html[data-theme] .adm-field > input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), html[data-theme] .adm-field > select, html[data-theme] .adm-field > textarea { width: 100%; max-width: 100%; min-height: 38px; margin: 0; padding: 7px 11px; font-size: 14.5px; }
+html[data-theme] .adm-field > select { padding-right: 30px; }
+.adm-field.has-error > input, .adm-field.has-error > select, .adm-field.has-error > textarea { border-color: var(--ui-danger) !important; }
+.adm-hint { color: var(--ui-muted); font-size: 13.5px; line-height: 1.45; }
+.adm .field-error { margin: 0; }
+
+/* Scelta tra alternative spiegate: <label class="adm-choice"><input type="radio"> <span><strong>…</strong><small>…</small></span></label> */
+.adm-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+.adm-choice { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 12px 14px; border: 1px solid var(--ui-border); border-radius: 10px; cursor: pointer; font-weight: 400; }
+.adm-choice:hover { background: var(--ui-hover); }
+.adm-choice:has(input:checked) { border-color: var(--ui-primary); background: var(--ui-accent-soft); }
+.adm-choice:has(input:focus-visible) { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+html[data-theme] .adm-choice > input { flex: none; width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--ui-primary); }
+.adm-choice > span { min-width: 0; }
+.adm-choice strong, .adm-switch-text strong { display: block; font-size: 14.5px; font-weight: 600; }
+.adm-choice small, .adm-switch-text small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: var(--ui-muted); }
+
+/* Interruttori */
+.adm-switch { display: flex; align-items: flex-start; gap: 12px; margin: 0; cursor: pointer; font-weight: 400; position: relative; }
+.adm-switch.is-compact { display: inline-flex; vertical-align: middle; }
+html[data-theme] .adm-switch > input { position: absolute; width: 40px; height: 22px; margin: 0; opacity: 0; cursor: inherit; }
+.adm-switch-track { flex: none; width: 40px; height: 22px; border-radius: 999px; background: var(--ui-muted); opacity: .75; transition: background-color .15s, opacity .15s; }
+.adm-switch-track::after { content: ""; display: block; width: 16px; height: 16px; margin: 3px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.adm-switch > input:checked + .adm-switch-track { background: var(--ui-primary); opacity: 1; }
+.adm-switch > input:checked + .adm-switch-track::after { transform: translateX(18px); background: var(--ui-on-primary); }
+.adm-switch > input:focus-visible + .adm-switch-track { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.adm-switch:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+
+/* Etichette selezionabili: <label class="adm-chip"><input type="checkbox"> testo</label>; .adm-chip da solo per la sola lettura */
+.adm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; margin: 0; padding: 5px 13px; border: 1px solid var(--ui-border); border-radius: 999px; background: var(--ui-surface); color: var(--ui-text); font-size: 14px; font-weight: 500; position: relative; }
+label.adm-chip { cursor: pointer; }
+label.adm-chip:hover { background: var(--ui-hover); }
+html[data-theme] .adm-chip > input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.adm-chip:has(input:checked) { border-color: var(--ui-primary); background: var(--ui-accent-soft); color: var(--ui-text); }
+.adm-chip:has(input:checked)::before { content: "\f00c"; font: 12px FontAwesome; color: var(--ui-primary); }
+.adm-chip:has(input:focus-visible) { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.adm-chip:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+.adm-dot { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(128 128 128 / 45%); }
+
+/* Bollini di stato */
+.adm-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; background: var(--ui-hover); color: var(--ui-muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.adm-badge.is-ok { background: var(--ui-success-bg); color: var(--ui-success); }
+.adm-badge.is-warn { background: var(--ui-warning-bg); color: var(--ui-warning); }
+.adm-badge.is-bad { background: var(--ui-danger-bg); color: var(--ui-danger); }
+.adm-badge.is-info { background: var(--ui-info-bg); color: var(--ui-info); }
+
+/* Tabelle */
+/* relative: altrimenti i testi .sr-only delle intestazioni allargano la pagina sul telefono. */
+.adm-table-wrap { position: relative; overflow-x: auto; }
+html[data-theme] .adm-table { width: 100%; margin: 0; border: 0; border-collapse: collapse; background: transparent; }
+html[data-theme] .adm-table > thead > tr > th { padding: 11px 16px; border: 0; border-bottom: 1px solid var(--ui-border); background: var(--ui-subtle); color: var(--ui-muted); font-size: 13px; font-weight: 600; text-align: left; white-space: nowrap; }
+html[data-theme] .adm-table > tbody > tr > td, html[data-theme] .adm-table > tbody > tr > th { padding: 12px 16px; border: 0; border-top: 1px solid var(--ui-border); vertical-align: middle; font-size: 14.5px; }
+html[data-theme] .adm-table > tbody > tr:first-child > td, html[data-theme] .adm-table > tbody > tr:first-child > th { border-top: 0; }
+html[data-theme] .adm-table > tbody > tr:hover { background: var(--ui-hover); }
+html[data-theme] .adm-table th:first-child, html[data-theme] .adm-table td:first-child { padding-left: 20px !important; }
+html[data-theme] .adm-table th:last-child, html[data-theme] .adm-table td:last-child { padding-right: 20px !important; }
+.adm-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+.adm-table .is-center { text-align: center; }
+.adm-table td .adm-actions { flex-wrap: nowrap; justify-content: flex-end; }
+.adm-main { display: block; font-weight: 600; }
+.adm-sub { display: block; margin-top: 2px; color: var(--ui-muted); font-size: 13.5px; }
+
+/* Vuoto */
+.adm-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 44px 24px; text-align: center; color: var(--ui-muted); }
+.adm-empty > .fa { font-size: 30px; color: var(--ui-accent); }
+.adm-empty > .fa-check, .adm-empty > .fa-check-circle { color: var(--ui-success); }
+.adm-empty > strong { font-size: 16px; color: var(--ui-text); }
+.adm-empty > div { max-width: 60ch; line-height: 1.55; }
+.adm-empty > .adm-actions { justify-content: center; margin-top: 6px; }
+
+/* Barra di salvataggio sempre visibile */
+.adm-savebar { position: sticky; bottom: 12px; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 20px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); box-shadow: 0 6px 24px rgb(0 0 0 / 18%); }
+.adm-savebar-text { flex: 1 1 240px; color: var(--ui-muted); }
+.adm-savebar.is-dirty { border-color: var(--ui-primary); }
+
+@media (max-width: 1100px) { .adm-split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) {
+	.adm-nav-group { flex: 1 1 100%; border-left: 0; padding: 0 4px; }
+	.adm-card-body, .adm-card-head, .adm-toolbar, .adm-card-foot, .adm-savebar { padding-inline: 14px; }
+	.adm-card-body.is-flush { padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .adm-switch-track, .adm-switch-track::after { transition: none; } }
+
+/* Scelta attiva: pallino e spunta pieni, ben visibili in entrambi i temi. */
+html[data-theme] .adm input[type=radio]:not(.adm-switch input),
+html[data-theme] .adm .adm-choice input[type=checkbox] {
+	appearance: none; -webkit-appearance: none; flex: 0 0 16px; width: 16px; height: 16px; margin: 3px 0 0;
+	border: 1.5px solid var(--ui-muted); background: var(--ui-surface) center / 12px no-repeat; opacity: 1;
+}
+html[data-theme] .adm input[type=radio]:not(.adm-switch input) { border-radius: 50%; }
+html[data-theme] .adm .adm-choice input[type=checkbox] { border-radius: 4px; }
+html[data-theme] .adm input[type=radio]:not(.adm-switch input):checked { border: 5px solid var(--ui-primary); background-color: var(--ui-surface); }
+html[data-theme] .adm .adm-choice input[type=checkbox]:checked {
+	border-color: var(--ui-primary); background-color: var(--ui-primary);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.4 2.4 4.6-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html[data-theme] .adm .adm-choice input::before, html[data-theme] .adm .adm-choice input::after { content: none; }
+@media (max-width: 1279px) { .adm .sys-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

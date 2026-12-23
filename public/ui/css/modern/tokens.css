@@ -1,0 +1,64 @@
+/* Semantic tokens. Both schemes share the same components and markup. */
+:root {
+	color-scheme: light;
+	--ui-bg: #f8f8f8;
+	--ui-surface: #fff;
+	--ui-subtle: #f4f4f4;
+	--ui-hover: #eeeeee;
+	--ui-text: #141414;
+	--ui-muted: #5f5f5f;
+	--ui-border: #e0e0e0;
+	--ui-primary: #141414;
+	--ui-primary-hover: #3a3a3a;
+	--ui-on-primary: #fff;
+	/* Rilievi (icone, scheda attiva, link al passaggio): uguali al colore principale, salvo palette a due colori. */
+	--ui-accent: var(--ui-primary);
+	--ui-link-hover: var(--ui-primary-hover);
+	--ui-accent-soft: #ececec;
+	--ui-sidebar-top: #141414;
+	--ui-sidebar-bottom: #242424;
+	--ui-sidebar-active: #c8142a;
+	--ui-danger: #b42332;
+	--ui-danger-bg: #fff1f2;
+	--ui-success: #087343;
+	--ui-success-bg: #e8f6ee;
+	--ui-warning: #855900;
+	--ui-warning-bg: #fff8e6;
+	--ui-info: #24628c;
+	--ui-info-bg: #eef6fc;
+	--ui-focus: var(--ui-muted);
+	--ui-shadow: 0 2px 8px rgb(20 40 55 / 4%);
+	--ui-radius: 12px;
+	--ui-control-radius: 8px;
+	--ui-sidebar-width: 244px;
+	--ui-sidebar-mini: 64px;
+	--ui-header-height: 64px;
+	--ui-font: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--ui-bg: #121212;
+	--ui-surface: #1c1c1c;
+	--ui-subtle: #242424;
+	--ui-hover: #2e2e2e;
+	--ui-text: #f5f5f5;
+	--ui-muted: #b5b5b5;
+	--ui-border: #424242;
+	--ui-primary: #f5f5f5;
+	--ui-primary-hover: #d6d6d6;
+	--ui-on-primary: #141414;
+	--ui-accent-soft: #363636;
+	--ui-sidebar-top: #0c0c0c;
+	--ui-sidebar-bottom: #1c1c1c;
+	--ui-sidebar-active: #c8142a;
+	--ui-danger: #ff9aa6;
+	--ui-danger-bg: #3c202c;
+	--ui-success: #74dba6;
+	--ui-success-bg: #113a2b;
+	--ui-warning: #f3d281;
+	--ui-warning-bg: #332e20;
+	--ui-info: #91c9f3;
+	--ui-info-bg: #0c3044;
+	--ui-focus: var(--ui-muted);
+	--ui-shadow: none;
+}

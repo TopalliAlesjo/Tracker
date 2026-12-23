@@ -1,0 +1,154 @@
+/* Brand presets override semantic roles; workflow status colors remain independent. */
+.palette-option { --ui-accent: var(--ui-primary); }
+:root[data-palette="black"], .palette-option[data-palette="black"] {
+	--ui-primary: #141414;
+	--ui-primary-hover: #3a3a3a;
+	--ui-accent: #c8142a;
+	--ui-link-hover: #c8142a;
+	--ui-accent-soft: #ececec;
+	--ui-sidebar-top: #141414;
+	--ui-sidebar-bottom: #242424;
+	--ui-sidebar-active: #c8142a;
+	--ui-focus: var(--ui-muted);
+}
+:root[data-palette="black"][data-theme="dark"] {
+	--ui-primary: #f5f5f5;
+	--ui-primary-hover: #d6d6d6;
+	--ui-on-primary: #141414;
+	--ui-accent: #ff6b78;
+	--ui-link-hover: #ff6b78;
+	--ui-accent-soft: #363636;
+	--ui-sidebar-top: #0c0c0c;
+	--ui-sidebar-bottom: #1c1c1c;
+	--ui-sidebar-active: #c8142a;
+}
+:root[data-palette="blue"], .palette-option[data-palette="blue"] {
+	--ui-primary: #2463bc;
+	--ui-primary-hover: #194e98;
+	--ui-accent-soft: #edf4ff;
+	--ui-sidebar-top: #122d50;
+	--ui-sidebar-bottom: #204f80;
+	--ui-sidebar-active: #2463a5;
+	--ui-focus: var(--ui-muted);
+}
+:root[data-palette="blue"][data-theme="dark"] {
+	--ui-primary: #83b8ff;
+	--ui-primary-hover: #a4ccff;
+	--ui-on-primary: #102943;
+	--ui-accent-soft: #142f4c;
+	--ui-sidebar-top: #0b1b30;
+	--ui-sidebar-bottom: #163653;
+	--ui-sidebar-active: #22558b;
+	--ui-bg: #12151b;
+	--ui-surface: #1b1f27;
+	--ui-subtle: #222731;
+	--ui-hover: #2b323e;
+	--ui-border: #3b4553;
+}
+:root[data-palette="red"], .palette-option[data-palette="red"] {
+	--ui-primary: #b23142;
+	--ui-primary-hover: #912436;
+	--ui-accent-soft: #fff0f2;
+	--ui-sidebar-top: #481c2a;
+	--ui-sidebar-bottom: #752b3e;
+	--ui-sidebar-active: #a52e43;
+	--ui-focus: var(--ui-muted);
+}
+:root[data-palette="red"][data-theme="dark"] {
+	--ui-primary: #ff9ba7;
+	--ui-primary-hover: #ffbdc5;
+	--ui-on-primary: #421720;
+	--ui-accent-soft: #48232d;
+	--ui-sidebar-top: #29151d;
+	--ui-sidebar-bottom: #4a202e;
+	--ui-sidebar-active: #983449;
+	--ui-bg: #12151b;
+	--ui-surface: #1b1f27;
+	--ui-subtle: #222731;
+	--ui-hover: #2b323e;
+	--ui-border: #3b4553;
+}
+:root[data-palette="orange"], .palette-option[data-palette="orange"] {
+	--ui-primary: #a34b0c;
+	--ui-primary-hover: #853b08;
+	--ui-accent-soft: #fff3e8;
+	--ui-sidebar-top: #422713;
+	--ui-sidebar-bottom: #68401e;
+	--ui-sidebar-active: #99500f;
+	--ui-focus: var(--ui-muted);
+}
+:root[data-palette="orange"][data-theme="dark"] {
+	--ui-primary: #ffb578;
+	--ui-primary-hover: #ffd0a8;
+	--ui-on-primary: #3b210d;
+	--ui-accent-soft: #452d1c;
+	--ui-sidebar-top: #281b13;
+	--ui-sidebar-bottom: #49311d;
+	--ui-sidebar-active: #89501f;
+	--ui-bg: #12151b;
+	--ui-surface: #1b1f27;
+	--ui-subtle: #222731;
+	--ui-hover: #2b323e;
+	--ui-border: #3b4553;
+}
+:root[data-palette="purple"], .palette-option[data-palette="purple"] {
+	--ui-primary: #7545b8;
+	--ui-primary-hover: #5e3598;
+	--ui-accent-soft: #f5efff;
+	--ui-sidebar-top: #302044;
+	--ui-sidebar-bottom: #503068;
+	--ui-sidebar-active: #7441a3;
+	--ui-focus: var(--ui-muted);
+}
+:root[data-palette="purple"][data-theme="dark"] {
+	--ui-primary: #c5a4ff;
+	--ui-primary-hover: #dcc7ff;
+	--ui-on-primary: #2d1747;
+	--ui-accent-soft: #35274c;
+	--ui-sidebar-top: #1e162e;
+	--ui-sidebar-bottom: #382447;
+	--ui-sidebar-active: #673e8c;
+	--ui-bg: #12151b;
+	--ui-surface: #1b1f27;
+	--ui-subtle: #222731;
+	--ui-hover: #2b323e;
+	--ui-border: #3b4553;
+}
+:root[data-palette="teal"], .palette-option[data-palette="teal"] {
+	--ui-primary: #087b80;
+	--ui-primary-hover: #066267;
+	--ui-accent-soft: #e8f6f6;
+	--ui-sidebar-top: #10383c;
+	--ui-sidebar-bottom: #16575b;
+	--ui-sidebar-active: #08777d;
+	--ui-focus: var(--ui-muted);
+}
+:root[data-palette="teal"][data-theme="dark"] {
+	--ui-primary: #6bd4d5;
+	--ui-primary-hover: #9ce9e9;
+	--ui-on-primary: #092f32;
+	--ui-accent-soft: #123b40;
+	--ui-sidebar-top: #0a2227;
+	--ui-sidebar-bottom: #123d43;
+	--ui-sidebar-active: #086b73;
+	--ui-bg: #12151b;
+	--ui-surface: #1b1f27;
+	--ui-subtle: #222731;
+	--ui-hover: #2b323e;
+	--ui-border: #3b4553;
+}
+
+html[data-theme] ::selection { background: var(--ui-primary); color: var(--ui-on-primary); }
+html[data-theme] input, html[data-theme] textarea { caret-color: var(--ui-primary); }
+html[data-theme] .palette-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; max-width: 960px; }
+html[data-theme] .palette-option { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; padding: 16px; border: 1px solid var(--ui-border); border-radius: 10px; cursor: pointer; color: var(--ui-text); }
+html[data-theme] .palette-option:has(input:checked) { border-color: var(--ui-accent); background: var(--ui-subtle); }
+html[data-theme] .palette-option input { margin: 0; accent-color: var(--ui-accent); }
+html[data-theme] .palette-swatch { display: flex; width: 100%; height: 48px; overflow: hidden; border-radius: 6px; }
+html[data-theme] .palette-swatch span { flex: 1; background: var(--ui-primary); }
+html[data-theme] .palette-swatch span:first-child { background: var(--ui-sidebar-top); }
+html[data-theme] .palette-swatch span:nth-child(2) { background: var(--ui-accent); }
+html[data-theme] .palette-swatch span:last-child { background: var(--ui-accent-soft); }
+html[data-theme] #appearance-form legend { font-size: 17px; font-weight: 600; color: var(--ui-text); padding-bottom: 12px; border: 0; }
+html[data-theme] #appearance-form .widget-toolbox { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+html[data-theme] #appearance-form .help-inline { color: var(--ui-muted); font-size: 13.5px; }

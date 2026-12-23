@@ -1,0 +1,23 @@
+# Tutto ciò che non serve all'immagine di produzione (o che è segreto).
+.git
+.github
+.idea
+.vscode
+.claude
+.env
+.env.*
+!.env.example
+vendor
+node_modules
+tests
+docs
+bootstrap/cache/*.php
+storage/app/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/testing
+storage/framework/views/*
+storage/logs/*
+phpunit.xml
+phpstan.neon
+**/.DS_Store

@@ -1,0 +1,142 @@
+html[data-theme] .widget-box {
+	border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface);
+	box-shadow: var(--ui-shadow); margin: 0 0 20px;
+}
+html[data-theme] .widget-box > .widget-header {
+	background: var(--ui-surface); color: var(--ui-text); border-color: var(--ui-border);
+	border-radius: 11px 11px 0 0; padding: 12px 18px; min-height: 48px; box-sizing: border-box;
+}
+html[data-theme] .widget-header > .widget-title { font-size: 17px; font-weight: 600; line-height: 24px; letter-spacing: -.025em; margin: 0; }
+html[data-theme] .widget-title > .ace-icon { color: var(--ui-accent); margin-right: 7px; font-size: 17px; }
+html[data-theme] .widget-body { background: var(--ui-surface); color: var(--ui-text); border-radius: 0 0 11px 11px; }
+html[data-theme] .widget-main { padding: 18px; }
+html[data-theme] .widget-main.no-padding { padding: 0; }
+html[data-theme] .widget-toolbox, html[data-theme] .widget-header .widget-toolbar {
+	background: transparent; border-color: var(--ui-border); color: var(--ui-muted);
+}
+html[data-theme] .widget-toolbar::before { border-color: var(--ui-border); }
+html[data-theme] .widget-toolbar > a { color: var(--ui-muted); }
+html[data-theme] .widget-toolbox { padding: 12px 16px; background: var(--ui-subtle); }
+/* Ace buttons set background, border and color with !important; match only those properties. */
+html[data-theme] .btn, html[data-theme] a.btn {
+	border-radius: var(--ui-control-radius); border-width: 1px;
+	background: var(--ui-surface) !important; border-color: var(--ui-border) !important; color: var(--ui-text) !important;
+	text-shadow: none; box-shadow: none; font-size: 14.5px; font-weight: 500;
+	line-height: 20px; height: auto; min-height: 34px; padding: 6px 12px;
+	transition: background-color .15s, border-color .15s;
+}
+html[data-theme] .btn:hover, html[data-theme] .btn:focus {
+	background: var(--ui-hover) !important; border-color: var(--ui-muted) !important; color: var(--ui-text) !important;
+}
+html[data-theme] .btn-primary:not(.btn-white), html[data-theme] .btn-success:not(.btn-white) {
+	background: var(--ui-primary) !important; border-color: var(--ui-primary) !important; color: var(--ui-on-primary) !important;
+}
+html[data-theme] .btn-primary:not(.btn-white):hover, html[data-theme] .btn-success:not(.btn-white):hover {
+	background: var(--ui-primary-hover) !important; border-color: var(--ui-primary-hover) !important;
+}
+html[data-theme] .btn-white.btn-primary { color: var(--ui-primary) !important; }
+html[data-theme] .btn.active, html[data-theme] .btn:active {
+	background: var(--ui-accent-soft) !important; color: var(--ui-primary) !important;
+	border-color: var(--ui-primary) !important; box-shadow: none;
+}
+html[data-theme] .btn:active:not(.active) { border-color: var(--ui-muted) !important; }
+html[data-theme] .btn-danger, html[data-theme] .ui-destructive,
+html[data-theme] form:has(input[name="action"][value="DELETE"]) input[type="submit"],
+html[data-theme] form[action*="_delete"] input[type="submit"],
+html[data-theme] form[action*="_delete"] button[type="submit"],
+html[data-theme] a.btn[href*="_delete"], html[data-theme] .btn[formaction*="_delete"] {
+	color: var(--ui-danger) !important; background: var(--ui-danger-bg) !important; border-color: var(--ui-danger) !important;
+}
+html[data-theme] .btn-xs, html[data-theme] .btn-group-xs > .btn { font-size: 13.5px; min-height: 28px; padding: 3px 9px; }
+html[data-theme] .btn-group > .btn:first-child,
+html[data-theme] .btn-group > .btn:last-child { border-radius: var(--ui-control-radius); }
+html[data-theme] .btn-group > .btn + .btn { margin-left: 4px; }
+html[data-theme] .btn.disabled, html[data-theme] .btn:disabled { opacity: .55; cursor: not-allowed; }
+/* Dashboard actions share a centre line instead of Ace's inline toolbar baseline. */
+html[data-theme] .dashboard-issue-box > .widget-header {
+	display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px;
+}
+html[data-theme] .dashboard-issue-box > .widget-header::before,
+html[data-theme] .dashboard-issue-box > .widget-header::after { display: none; }
+html[data-theme] .dashboard-issue-box .widget-title { flex: 1 1 180px; min-width: 0; }
+html[data-theme] .dashboard-issue-actions {
+	display: flex; align-items: center; gap: 8px; float: none; padding: 0;
+	margin-inline-start: auto; line-height: normal; flex-shrink: 0;
+}
+html[data-theme] .dashboard-issue-actions .dashboard-view-issues {
+	display: inline-flex; align-items: center; gap: 8px; margin: 0;
+	min-height: 32px; padding: 5px 10px; line-height: 20px; font-size: 13.5px;
+	background: var(--ui-subtle) !important; color: var(--ui-text) !important;
+}
+html[data-theme] .dashboard-view-issues .ace-icon { margin: 0; font-size: 13.5px; color: var(--ui-muted); }
+html[data-theme] .dashboard-issue-actions .dashboard-view-issues:hover {
+	background: var(--ui-hover) !important; border-color: var(--ui-muted) !important;
+}
+html[data-theme] .dashboard-issue-actions > a[data-action="collapse"] {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 32px; height: 32px; margin: 0; padding: 0; border-radius: var(--ui-control-radius);
+	line-height: 1; transform: none; transition: none;
+}
+html[data-theme] .dashboard-issue-actions > a[data-action="collapse"]:hover { background: var(--ui-hover); }
+html[data-theme] .dropdown-menu {
+	background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border);
+	border-radius: 10px !important; padding: 6px; box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+}
+html[data-theme] .dropdown-menu > li > a,
+html[data-theme] .dropdown-menu .list > li > a { color: var(--ui-text); border-radius: 5px; padding: 8px 12px; }
+html[data-theme] .dropdown-menu > li > a:hover, html[data-theme] .dropdown-menu > li > a:focus,
+html[data-theme] .dropdown-menu .list > li > a:hover,
+html[data-theme] .dropdown-menu .list > li > a:focus { background: var(--ui-hover); color: var(--ui-primary); }
+html[data-theme] .dropdown-menu > .active > a,
+html[data-theme] .dropdown-menu .list > .active > a { background: var(--ui-accent-soft); color: var(--ui-primary); }
+html[data-theme] .dropdown-menu .divider { background: var(--ui-border); }
+html[data-theme] .dropdown-menu.dropdown-caret::before,
+html[data-theme] .dropdown-menu.dropdown-caret::after { display: none; }
+html[data-theme] .nav-tabs { border-color: var(--ui-border); margin-bottom: 20px; }
+html[data-theme] .nav-tabs > li > a { background: transparent; border: 0; color: var(--ui-muted); padding: 12px 16px; border-radius: 7px 7px 0 0; }
+html[data-theme] .nav-tabs > li.active > a,
+html[data-theme] .nav-tabs > li.active > a:focus,
+html[data-theme] .nav-tabs > li.active > a:hover { background: var(--ui-surface); color: var(--ui-primary); border: 0; box-shadow: inset 0 -3px var(--ui-accent); }
+html[data-theme] .nav-tabs > li > a:hover { background: var(--ui-hover); }
+html[data-theme] .tab-content { background: var(--ui-surface); border-color: var(--ui-border); }
+html[data-theme] .label, html[data-theme] .badge {
+	border-radius: 20px; padding: 4px 9px; height: auto; line-height: 1.3; font-size: 13.5px; font-weight: 500;
+}
+html[data-theme] .label::before, html[data-theme] .label::after { display: none; }
+html[data-theme] .label-default, html[data-theme] .badge-default { background: var(--ui-hover) !important; color: var(--ui-muted); }
+html[data-theme] .label-success, html[data-theme] .badge-success { background: var(--ui-success-bg) !important; color: var(--ui-success); }
+html[data-theme] .label-info, html[data-theme] .badge-info { background: var(--ui-info-bg) !important; color: var(--ui-info); }
+html[data-theme] .label-warning { background: var(--ui-warning-bg) !important; color: var(--ui-warning); }
+html[data-theme] .label-danger { background: var(--ui-danger-bg) !important; color: var(--ui-danger); }
+html[data-theme] .alert { border-radius: 9px; padding: 14px 18px; border: 1px solid var(--ui-border); }
+html[data-theme] .alert-info { background: var(--ui-info-bg); color: var(--ui-info); }
+html[data-theme] .alert-success { background: var(--ui-success-bg); color: var(--ui-success); }
+html[data-theme] .alert-warning { background: var(--ui-warning-bg); color: var(--ui-warning); }
+html[data-theme] .alert-danger { background: var(--ui-danger-bg); color: var(--ui-danger); }
+html[data-theme] .well, html[data-theme] .infobox, html[data-theme] .profile-user-info,
+html[data-theme] .list-group-item { background: var(--ui-surface); color: var(--ui-text); border-color: var(--ui-border); box-shadow: none; }
+html[data-theme] .infobox .infobox-content, html[data-theme] .profile-info-value { color: var(--ui-text); }
+html[data-theme] .profile-info-name { background: var(--ui-subtle); color: var(--ui-muted); border-color: var(--ui-border); }
+html[data-theme] .profile-info-row, html[data-theme] .profile-info-row > div,
+html[data-theme] .profile-activity { border-color: var(--ui-border); }
+html[data-theme] .modal-content, html[data-theme] .popover {
+	background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: 12px;
+}
+html[data-theme] .modal-header, html[data-theme] .modal-footer,
+html[data-theme] .popover-title { background: var(--ui-subtle); color: var(--ui-text); border-color: var(--ui-border); }
+html[data-theme] .close { color: var(--ui-text); text-shadow: none; }
+html[data-theme] .tooltip-inner { background: var(--ui-text); color: var(--ui-surface); border-radius: 6px; padding: 6px 10px; }
+html[data-theme] pre, html[data-theme] code, html[data-theme] .bug-attachment-preview-text {
+	background: var(--ui-subtle); color: var(--ui-text); border-color: var(--ui-border); border-radius: 7px;
+}
+html[data-theme] .text-muted, html[data-theme] .grey, html[data-theme] .light-grey { color: var(--ui-muted) !important; }
+html[data-theme] .blue, html[data-theme] .light-blue { color: var(--ui-info) !important; }
+html[data-theme] .green { color: var(--ui-primary) !important; }
+html[data-theme] .red { color: var(--ui-danger) !important; }
+html[data-theme] .orange { color: var(--ui-warning) !important; }
+html[data-theme] .header { border-color: var(--ui-border); }
+html[data-theme] .ui-priority { font-weight: 600; }
+html[data-theme] .tt-menu, html[data-theme] .tt-dropdown-menu {
+	background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: 8px;
+}
+html[data-theme] .tt-suggestion:hover, html[data-theme] .tt-cursor { background: var(--ui-hover); color: var(--ui-text); }

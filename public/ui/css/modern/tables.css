@@ -1,0 +1,54 @@
+/* The legacy table/category backgrounds are !important; these are the compatibility seam. */
+html[data-theme] table { background: var(--ui-surface) !important; color: var(--ui-text); }
+html[data-theme] .table { margin-bottom: 0; font-size: 14.5px; border-color: var(--ui-border); }
+html[data-theme] .table > thead > tr > th,
+html[data-theme] .table > tbody > tr > th,
+html[data-theme] .table > tbody > tr > td,
+html[data-theme] .table > tfoot > tr > td,
+html[data-theme] .table > thead > tr > td {
+	padding: 10px 14px; border-color: var(--ui-border); vertical-align: middle; line-height: 1.5;
+}
+html[data-theme] .table-bordered > thead > tr > th,
+html[data-theme] .table-bordered > tbody > tr > th,
+html[data-theme] .table-bordered > tbody > tr > td,
+html[data-theme] .table-bordered > tfoot > tr > td,
+html[data-theme] .table-bordered > thead > tr > td { border-left: 0; border-right: 0; }
+html[data-theme] .table > thead > tr > th { background: var(--ui-subtle); color: var(--ui-muted); font-size: 13.5px; font-weight: 600; border-bottom-width: 1px; }
+html[data-theme] .table-striped > tbody > tr:nth-of-type(odd) { background: var(--ui-subtle); }
+html[data-theme] .table-hover > tbody > tr:hover { background: var(--ui-hover); }
+html[data-theme] .table > tbody > tr > .category,
+html[data-theme] .table > thead > tr > .category,
+html[data-theme] td.category, html[data-theme] th.category,
+html[data-theme] td.category label, html[data-theme] th.category label {
+	background: var(--ui-subtle) !important; color: var(--ui-muted); font-weight: 500;
+}
+html[data-theme] .table-responsive { border: 0; border-radius: 0 0 11px 11px; margin-bottom: 0; }
+html[data-theme] tr.spacer { background: var(--ui-surface) !important; height: 8px; }
+html[data-theme] tr.spacer > td { padding: 4px; border: 0; }
+html[data-theme] #buglist .column-summary { font-weight: 500; min-width: 250px; }
+html[data-theme] #buglist .column-id { font-variant-numeric: tabular-nums; }
+html[data-theme] #buglist td.column-status {
+	color: var(--ui-text); min-width: 150px;
+}
+html[data-theme] #buglist td.column-status .fa-status-box {
+	margin-inline-end: 8px; font-size: 20px; line-height: 1; vertical-align: middle;
+}
+/* Bootstrap also puts result classes on cells, as the installer does. */
+html[data-theme] .table > tbody > tr > td.success { background: var(--ui-success-bg); color: var(--ui-success); }
+html[data-theme] .table > tbody > tr > td.warning { background: var(--ui-warning-bg); color: var(--ui-warning); }
+html[data-theme] .table > tbody > tr > td.danger { background: var(--ui-danger-bg); color: var(--ui-danger); }
+html[data-theme] .table > tbody > tr > td.info { background: var(--ui-info-bg); color: var(--ui-info); }
+html[data-theme] .table-hover > tbody > tr:hover > td.success { background: var(--ui-success-bg); color: var(--ui-success); }
+html[data-theme] .table-hover > tbody > tr:hover > td.warning { background: var(--ui-warning-bg); color: var(--ui-warning); }
+html[data-theme] .table-hover > tbody > tr:hover > td.danger { background: var(--ui-danger-bg); color: var(--ui-danger); }
+html[data-theme] .table-hover > tbody > tr:hover > td.info { background: var(--ui-info-bg); color: var(--ui-info); }
+html[data-theme] .pagination > li > a, html[data-theme] .pagination > li > span {
+	background: var(--ui-surface); color: var(--ui-muted); border-color: var(--ui-border); padding: 7px 11px;
+}
+html[data-theme] .pagination > li > a:hover { background: var(--ui-hover); color: var(--ui-primary); }
+html[data-theme] .pagination > .active > a, html[data-theme] .pagination > .active > span { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-primary); }
+html[data-theme] .pagination > .disabled > a, html[data-theme] .pagination > .disabled > span { background: var(--ui-subtle); color: var(--ui-muted); }
+html[data-theme] .table > tbody > tr.info > td { background: var(--ui-info-bg); color: var(--ui-info); }
+html[data-theme] .table > tbody > tr.warning > td { background: var(--ui-warning-bg); color: var(--ui-warning); }
+html[data-theme] .table > tbody > tr.danger > td { background: var(--ui-danger-bg); color: var(--ui-danger); }
+html[data-theme] .table > tbody > tr.success > td { background: var(--ui-success-bg); color: var(--ui-success); }

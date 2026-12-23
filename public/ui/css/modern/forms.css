@@ -1,0 +1,135 @@
+html[data-theme] .form-control,
+html[data-theme] input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):not([type="reset"]),
+html[data-theme] textarea, html[data-theme] select {
+	background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border);
+	border-radius: var(--ui-control-radius); box-shadow: none; font-family: var(--ui-font);
+	font-size: 14.5px; min-height: 34px; padding: 6px 10px; max-width: 100%;
+}
+html[data-theme] textarea { line-height: 1.6; min-height: 112px; resize: vertical; }
+/* Ace forces square form controls with !important. */
+html[data-theme] input.input-sm, html[data-theme] input.input-xs,
+html[data-theme] .input-icon > input, html[data-theme] textarea, html[data-theme] select { border-radius: var(--ui-control-radius) !important; }
+html[data-theme] input::placeholder, html[data-theme] textarea::placeholder { color: var(--ui-muted); opacity: 1; }
+html[data-theme] input:focus, html[data-theme] select:focus, html[data-theme] textarea:focus { border-color: var(--ui-muted); }
+html[data-theme] input:disabled, html[data-theme] select:disabled, html[data-theme] textarea:disabled,
+html[data-theme] input[readonly], html[data-theme] textarea[readonly] { background: var(--ui-subtle); color: var(--ui-muted); cursor: not-allowed; }
+html[data-theme] input[type="checkbox"], html[data-theme] input[type="radio"] { accent-color: var(--ui-primary); }
+html[data-theme] input.ace + .lbl::before { background: var(--ui-surface); border-color: var(--ui-muted); color: var(--ui-primary); box-shadow: none; border-radius: 4px; }
+html[data-theme] input.ace:checked + .lbl::before { background: var(--ui-accent-soft); border-color: var(--ui-primary); color: var(--ui-primary); }
+html[data-theme] input.ace[type="radio"] + .lbl::before { border-radius: 50%; }
+html[data-theme] input.ace:focus-visible + .lbl::before { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
+html[data-theme] label { font-size: 14.5px; }
+html[data-theme] .required { color: var(--ui-danger); font-size: 14.5px; }
+html[data-theme] .help-block { color: var(--ui-muted); font-size: 13.5px; }
+html[data-theme] .input-group-addon { background: var(--ui-subtle); color: var(--ui-muted); border-color: var(--ui-border); }
+html[data-theme] .has-error .form-control { border-color: var(--ui-danger); }
+html[data-theme] .has-error .help-block, html[data-theme] .has-error .control-label { color: var(--ui-danger); }
+html[data-theme] .dropzone {
+	background: var(--ui-subtle); color: var(--ui-muted); border: 1px dashed var(--ui-muted);
+	border-radius: 10px; min-height: 120px;
+}
+html[data-theme] .dropzone .dz-preview, html[data-theme] .dropzone .dz-message { background: transparent; }
+/* Keep Dropzone's programmatic file input invisible and zero-sized. */
+html[data-theme] input.dz-hidden-input { min-height: 0; padding: 0; border: 0; }
+html[data-theme] .dropzone .dz-preview .dz-details { color: var(--ui-text); }
+html[data-theme] .dropzone .dz-preview .dz-details .dz-size span,
+html[data-theme] .dropzone .dz-preview .dz-details .dz-filename span { background: var(--ui-surface); }
+html[data-theme] .bootstrap-datetimepicker-widget { background: var(--ui-surface); color: var(--ui-text); }
+html[data-theme] .bootstrap-datetimepicker-widget table td.active { background: var(--ui-primary); color: var(--ui-on-primary); }
+html[data-theme] .bootstrap-datetimepicker-widget table td.day:hover,
+html[data-theme] .bootstrap-datetimepicker-widget table th:hover { background: var(--ui-hover); }
+/* Select2 retains the original select and submits its unmodified name/value. */
+html[data-theme] .select2-container { max-width: 100%; min-width: 140px; vertical-align: middle; font-size: 14.5px; text-align: start; }
+html[data-theme] .select2-container--default .select2-selection {
+	background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 8px; min-height: 34px; height: auto;
+}
+html[data-theme] .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--ui-text); line-height: 32px; padding-inline: 10px 26px; }
+html[data-theme] .select2-container--default .select2-selection--single .select2-selection__arrow { height: 32px; }
+html[data-theme] .select2-container--default .select2-selection--single .select2-selection__arrow b { border-top-color: var(--ui-muted); }
+html[data-theme] .select2-container--default.select2-container--focus .select2-selection,
+html[data-theme] .select2-container--default.select2-container--open .select2-selection { border-color: var(--ui-muted); }
+html[data-theme] .select2-container .select2-selection:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
+html[data-theme] .select2-container--default .select2-selection--multiple .select2-selection__choice {
+	background: var(--ui-accent-soft); color: var(--ui-primary); border: 1px solid var(--ui-border); border-radius: 6px;
+}
+html[data-theme] .select2-container--default .select2-selection__choice__remove { color: var(--ui-muted); }
+html[data-theme] .select2-dropdown {
+	background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border);
+	border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / 12%); overflow: hidden;
+}
+html[data-theme] .select2-container--open { z-index: 1060; }
+html[data-theme] .select2-search--dropdown { padding: 8px; }
+html[data-theme] .select2-search--dropdown .select2-search__field { border: 1px solid var(--ui-border); border-radius: 6px; }
+html[data-theme] .select2-results__option { padding: 8px 12px; overflow-wrap: anywhere; }
+html[data-theme] .select2-container--default .select2-results__option[aria-selected="true"] { background: var(--ui-accent-soft); color: var(--ui-primary); }
+html[data-theme] .select2-container--default .select2-results__option--highlighted[aria-selected] { background: var(--ui-primary); color: var(--ui-on-primary); }
+html[data-theme] .select2-container--default .select2-results__option[aria-disabled="true"] { color: var(--ui-muted); }
+html[data-theme] .select2-container--default.select2-container--disabled .select2-selection { background: var(--ui-subtle); opacity: .65; }
+/* Do not undo the vendor's accessible hiding of the original select. */
+html[data-theme] select.select2-hidden-accessible { min-height: 0; }
+
+/* Small inline forms and their fieldsets share spacing throughout the app.
+ * Forms containing tables or intentionally stacked sections retain their layout. */
+html[data-theme] .ui-control-row,
+html[data-theme] .form-inline:not(:has(table, .widget-box, .form-group, .space-10, .checkbox)),
+html[data-theme] .form-inline > fieldset:not(:has(table, .widget-box, .form-group)) {
+	display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+	max-width: 100%; min-width: 0; margin-bottom: 0; vertical-align: middle;
+}
+html[data-theme] .ui-control-row > label,
+html[data-theme] .form-inline > label,
+html[data-theme] .form-inline > fieldset > label { margin-bottom: 0; max-width: 100%; }
+html[data-theme] .form-inline > .select2-container,
+html[data-theme] .form-inline > fieldset > .select2-container { flex: 0 1 auto; }
+html[data-theme] .form-inline > .form-group { margin-inline-end: 10px; margin-block-end: 8px; }
+/* Preserve the intentional joined edges of Bootstrap input groups. */
+html[data-theme] .input-group .btn { margin: 0; }
+
+/* Report metadata stays scannable in two rows on a wide screen. */
+html[data-theme] #report_bug_form .table-responsive { overflow: visible; }
+html[data-theme] #report_bug_form .report-form-table { display: block; width: 100%; border: 0; }
+html[data-theme] #report_bug_form .report-form-table > tbody { border-top: 0; }
+html[data-theme] #report_bug_form .category label { background: transparent !important; }
+html[data-theme] #report_bug_form .report-metadata {
+	display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 20px;
+	padding: 18px; border-bottom: 1px solid var(--ui-border);
+}
+html[data-theme] #report_bug_form .report-metadata > tr { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+html[data-theme] #report_bug_form .report-metadata > tr > th,
+html[data-theme] #report_bug_form .report-metadata > tr > td { display: block; width: auto; min-width: 0; padding: 0; border: 0; }
+html[data-theme] #report_bug_form .report-metadata > tr > th { background: transparent !important; color: var(--ui-muted); font-size: 13.5px; }
+html[data-theme] #report_bug_form .report-metadata label { margin: 0; font-size: 13.5px; font-weight: 600; }
+html[data-theme] #report_bug_form .report-metadata > .report-profile { grid-column: span 2; }
+html[data-theme] #report_bug_form .report-metadata select,
+html[data-theme] #report_bug_form .report-metadata input:not([type="checkbox"]):not([type="hidden"]) { width: 100%; }
+html[data-theme] #report_bug_form .report-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 24px; padding: 18px; }
+html[data-theme] #report_bug_form .report-details > tr { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-items: start; grid-column: 1 / -1; min-width: 0; }
+html[data-theme] #report_bug_form .report-details > tr > th,
+html[data-theme] #report_bug_form .report-details > tr > td { display: block; border: 0; padding: 0; min-width: 0; white-space: normal; }
+html[data-theme] #report_bug_form .report-details > tr > th { background: transparent !important; padding-top: 6px; }
+html[data-theme] #report_bug_form .report-details > .report-half { display: flex; flex-direction: column; gap: 6px; grid-column: auto; }
+html[data-theme] #report_bug_form .report-details > .report-half > td { width: 100%; }
+html[data-theme] #report_bug_form .report-details label { margin: 0; }
+html[data-theme] #report_bug_form #summary { width: 100%; }
+html[data-theme] #report_bug_form td:has(> #tag_string) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; }
+html[data-theme] #report_bug_form td:has(> #tag_string) > label { grid-column: 1 / -1; }
+html[data-theme] #report_bug_form #tag_string { width: 100%; }
+html[data-theme] #report_bug_form #description { min-height: 140px; }
+html[data-theme] #report_bug_form #steps_to_reproduce,
+html[data-theme] #report_bug_form #additional_info { min-height: 88px; }
+html[data-theme] #report_bug_form .report-plugin-fields { display: table; width: 100%; }
+@media (max-width: 1199px) {
+	html[data-theme] #report_bug_form .report-metadata { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+	html[data-theme] #report_bug_form .report-metadata { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	html[data-theme] #report_bug_form .report-details > tr { grid-template-columns: 140px minmax(0, 1fr); }
+}
+@media (max-width: 540px) {
+	html[data-theme] #report_bug_form .report-metadata { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+	html[data-theme] #report_bug_form .report-metadata > .report-profile { grid-column: auto; }
+	html[data-theme] #report_bug_form .report-details { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+	html[data-theme] #report_bug_form .report-details > tr { display: flex; flex-direction: column; gap: 6px; }
+	html[data-theme] #report_bug_form .report-details > tr > td { width: 100%; }
+	html[data-theme] #report_bug_form td:has(> #tag_string) { grid-template-columns: minmax(0, 1fr); }
+}

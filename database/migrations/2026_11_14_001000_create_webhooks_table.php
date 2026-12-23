@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/** Webhook in uscita: a ogni evento sulle anomalie una chiamata POST firmata. */
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('webhooks', function (Blueprint $table) {
+            $table->id();
+            $table->string('name', 100);
+            $table->string('url', 500);
+            $table->string('format', 16)->default('json');
+            $table->text('secret')->nullable();
+            $table->json('events');
+            $table->foreignId('project_id')->nullable()->constrained()->cascadeOnDelete();
+            $table->boolean('is_active')->default(true);
+            $table->unsignedSmallInteger('last_status')->nullable();
+            $table->string('last_error', 255)->nullable();
+            $table->timestamp('last_called_at')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('webhooks');
+    }
+};

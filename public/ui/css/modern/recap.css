@@ -1,0 +1,33 @@
+/* Operational overview using the shared light/dark tokens. */
+.recap-page h1 { font-size: 26px; margin: 0 0 8px; }
+.recap-intro, .recap-help { color: var(--ui-muted); max-width: 90ch; }
+.recap-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+.recap-metric { padding: 18px 20px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); }
+.recap-metric span { display: block; color: var(--ui-muted); }
+.recap-metric strong { display: block; margin-top: 6px; font-size: 28px; font-variant-numeric: tabular-nums; }
+.recap-filters { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+.recap-filters label { display: block; margin-bottom: 6px; }
+.recap-filters select { min-width: 160px; }
+.recap-filters input { width: 140px; }
+.recap-filters .btn { margin: 0; }
+.recap-help { font-size: 14.5px; margin: 16px 0; }
+.recap-table-region { overflow-x: auto; }
+.recap-table { min-width: 920px; }
+.recap-table th { white-space: nowrap; }
+.recap-table .recap-summary { min-width: 220px; max-width: 460px; overflow-wrap: anywhere; white-space: normal; }
+.recap-table small { display: block; color: var(--ui-muted); margin-top: 5px; font-size: 13.5px; }
+.recap-priority { display: inline-block; padding: 4px 8px; border-radius: 5px; white-space: nowrap; }
+.recap-priority-urgent, .recap-overdue { color: var(--ui-danger); background: var(--ui-danger-bg); font-weight: 700; }
+.recap-priority-high { color: var(--ui-warning); background: var(--ui-warning-bg); font-weight: 700; }
+.recap-age { display: inline-block; padding: 4px 8px; white-space: nowrap; border-radius: 5px; font-variant-numeric: tabular-nums; }
+.recap-table .recap-overdue-label { color: var(--ui-danger); }
+.recap-pagination { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+.recap-pagination > span { margin-right: auto; color: var(--ui-muted); }
+.recap-empty { padding: 32px 16px; text-align: center; }
+.recap-empty h2 { font-size: 20px; }
+@media (max-width: 767px) {
+	.recap-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+	.recap-metric { padding: 14px; }
+	.recap-filters > div { flex: 1 1 100%; min-width: 0; }
+	.recap-filters select, .recap-filters input { width: 100%; min-width: 0; }
+}

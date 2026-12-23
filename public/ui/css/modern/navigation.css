@@ -1,0 +1,107 @@
+html[data-theme] .skin-3 #navbar {
+	height: var(--ui-header-height); min-height: var(--ui-header-height);
+	background: var(--ui-surface); border-bottom: 1px solid var(--ui-border); box-shadow: none;
+}
+html[data-theme] #navbar-container { padding: 0; background: var(--ui-surface); }
+html[data-theme] #navbar .navbar-brand {
+	width: var(--ui-sidebar-width); height: var(--ui-header-height); padding: 17px 24px;
+	background: var(--ui-sidebar-top); color: #fff; font-size: 27px; font-weight: 650;
+	display: flex; align-items: center; gap: 12px; letter-spacing: -.04em;
+}
+html[data-theme] #navbar .navbar-brand .smaller-75 { font-size: 21px; }
+html[data-theme] #navbar .navbar-buttons { margin: 0 16px 0 0; }
+html[data-theme] .ace-nav > li { height: 63px; line-height: 63px; border: 0; }
+html[data-theme] .ace-nav > li > a {
+	background: transparent; color: var(--ui-text); padding: 0 16px;
+	border-left: 1px solid var(--ui-border); font-size: 14.5px;
+}
+html[data-theme] .ace-nav > li > a:hover,
+html[data-theme] .ace-nav > li.open > a { background: var(--ui-hover); color: var(--ui-text); }
+html[data-theme] .ace-nav > li > a > .ace-icon { color: var(--ui-muted); }
+html[data-theme] .ace-nav .user-info {
+	color: var(--ui-text); max-width: 160px !important; position: static;
+	line-height: 20px !important; vertical-align: middle;
+}
+html[data-theme] .ace-nav > li > a.dropdown-toggle {
+	display: flex; align-items: center; gap: 8px; height: 100%; line-height: 20px;
+}
+html[data-theme] .ace-nav > li > a > .ace-icon { margin: 0; }
+html[data-theme] .ace-nav > li > a > .ace-icon.white {
+	color: var(--ui-muted) !important; font-size: 17px;
+}
+html[data-theme] #navbar .btn-group { display: inline-flex; gap: 8px; align-items: center; }
+html[data-theme] #navbar .btn-group > .btn { float: none; margin: 0; border-radius: 8px !important; }
+html[data-theme] #navbar .btn-group > .btn + .btn {
+	background: var(--ui-surface) !important; border-color: var(--ui-border) !important; color: var(--ui-text) !important;
+}
+html[data-theme] .theme-toggle {
+	display: inline-flex; justify-content: center; align-items: center; width: 36px; height: 36px;
+	padding: 0; border: 1px solid var(--ui-border); border-radius: 9px;
+	background: var(--ui-surface); color: var(--ui-muted); cursor: pointer; font-size: 17px; line-height: 1;
+}
+html[data-theme] .theme-toggle:hover { background: var(--ui-hover); color: var(--ui-primary); }
+html[data-theme] .theme-menu-item { display: flex; align-items: center; padding: 0 14px; }
+html[data-theme] .skin-3 #sidebar {
+	width: var(--ui-sidebar-width); top: var(--ui-header-height); bottom: 0;
+	background: linear-gradient(175deg, var(--ui-sidebar-top), var(--ui-sidebar-bottom));
+	border: 0; padding: 20px 12px; isolation: isolate;
+}
+html[data-theme] #sidebar::before {
+	width: inherit; background: transparent; border: 0;
+}
+html[data-theme] #sidebar::after {
+	content: ""; position: absolute; z-index: -1; pointer-events: none;
+	width: 100%; height: 260px; right: 0; bottom: 0;
+	clip-path: ellipse(95% 90% at 85% 100%); background: rgb(255 255 255 / 5%);
+}
+html[data-theme] #sidebar .nav-list { margin: 0; border: 0; }
+html[data-theme] #sidebar .nav-list > li { margin: 0 0 6px; border: 0; background: transparent; }
+html[data-theme] #sidebar .nav-list > li::before,
+html[data-theme] #sidebar .nav-list > li.active > a::after { display: none; }
+html[data-theme] #sidebar .nav-list > li > b.arrow { display: none !important; }
+html[data-theme] #sidebar .nav-list > li.active::after,
+html[data-theme] #sidebar .nav-list > li.active > a::after,
+html[data-theme] #sidebar .nav-list > li.active > a::before { display: none !important; }
+html[data-theme] #sidebar .nav-list > li > a {
+	background: transparent; color: #ebebeb; border: 0; border-radius: 8px;
+	padding: 11px 12px; min-height: 44px; height: auto; line-height: 22px;
+	font-size: 14.5px; font-weight: 500; text-align: start; display: flex; align-items: center; gap: 10px;
+}
+html[data-theme] #sidebar .nav-list > li > a:hover,
+html[data-theme] #sidebar .nav-list > li > a:focus-visible { background: rgb(255 255 255 / 9%); color: #fff; }
+html[data-theme] #sidebar .nav-list > li.active > a { background: var(--ui-sidebar-active) !important; color: #fff !important; font-weight: 600; }
+html[data-theme] #sidebar .nav-list > li > a > .menu-icon {
+	display: inline-block; margin: 0; min-width: 20px; width: 20px; height: auto; line-height: 22px; font-size: 17px;
+}
+html[data-theme] #sidebar .nav-list > li > a > .menu-text { display: inline; line-height: inherit; font-size: 15.5px; }
+html[data-theme] #sidebar .nav-list > li > .submenu { background: var(--ui-sidebar-top); border-color: rgb(255 255 255 / 15%); }
+html[data-theme] #sidebar .submenu a { background: transparent; color: #ebebeb; }
+html[data-theme] #sidebar .sidebar-toggle {
+	position: absolute; bottom: 20px; inset-inline: 12px; margin: 0; padding: 8px 12px;
+	display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 38px;
+	background: rgb(255 255 255 / 6%); border: 1px solid rgb(255 255 255 / 18%); border-radius: 8px;
+	color: #ebebeb; font-size: 13.5px; line-height: 20px; cursor: pointer;
+}
+html[data-theme] #sidebar .sidebar-toggle::before { display: none; }
+html[data-theme] #sidebar .sidebar-toggle:hover { background: rgb(255 255 255 / 12%); color: #fff; }
+html[data-theme] #sidebar .sidebar-toggle > .ace-icon {
+	background: transparent; color: inherit; border: 0; padding: 0; font-size: 17px; width: 16px;
+}
+/* The base theme sets these layout offsets with !important at its desktop breakpoints. */
+html[data-theme] #sidebar + .main-content { margin-left: var(--ui-sidebar-width) !important; margin-right: 0 !important; }
+html[data-theme] #sidebar.menu-min { width: var(--ui-sidebar-mini); padding-inline: 8px; }
+html[data-theme] #sidebar.menu-min + .main-content { margin-left: var(--ui-sidebar-mini) !important; }
+html[data-theme] #sidebar ~ .footer .footer-inner { left: var(--ui-sidebar-width); }
+html[data-theme] #sidebar.menu-min ~ .footer .footer-inner { left: var(--ui-sidebar-mini); }
+html[data-theme] #sidebar.menu-min .nav-list > li > a { padding-inline: 12px; }
+html[data-theme] #sidebar.menu-min .nav-list > li > a > .menu-text {
+	display: none; position: absolute; left: 48px; top: 0; min-width: 180px; padding: 11px 16px;
+	background: var(--ui-sidebar-top); color: #fff; border: 1px solid rgb(255 255 255 / 25%); border-radius: 0 8px 8px 0;
+}
+html[data-theme] #sidebar.menu-min .nav-list > li:hover > a > .menu-text,
+html[data-theme] #sidebar.menu-min .nav-list > li:focus-within > a > .menu-text { display: block; }
+html[data-theme] #sidebar.menu-min .sidebar-toggle { inset-inline: 8px; padding-inline: 8px; }
+html[data-theme] #sidebar.menu-min .sidebar-toggle-label { display: none; }
+@media (max-height: 600px) {
+	html[data-theme] #sidebar .nav-list { max-height: calc(100dvh - 170px); overflow-y: auto; }
+}

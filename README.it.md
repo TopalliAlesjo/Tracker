@@ -4,7 +4,7 @@
 mezzo) · **[Tutorial passo per passo](docs/video/tracker-demo.mp4)** (3 minuti e mezzo).
 Senza audio, con dati inventati.
 
-[English](README.md) · **Italiano**
+[![Read in English](https://img.shields.io/badge/Read_in-English-2f6fed?style=for-the-badge)](README.md)
 
 # Tracker
 

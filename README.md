@@ -4,7 +4,7 @@
 a half) · **[Step-by-step tutorial](docs/video/tracker-demo.mp4)** (three and a half
 minutes, Italian interface). No audio, made-up data.
 
-**English** · [Italiano](README.it.md)
+[![Leggi in italiano](https://img.shields.io/badge/Leggi_in-italiano-2f6fed?style=for-the-badge)](README.it.md)
 
 # Tracker
 

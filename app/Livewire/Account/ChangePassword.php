@@ -34,6 +34,9 @@ final class ChangePassword extends Component
     public function save(): void
     {
         $user = $this->user();
+        // Qui non si chiede la password attuale: vale solo per il cambio obbligatorio, anche
+        // se il modulo è stato aperto prima o da un altro utente.
+        abort_unless($user->must_change_password, 403);
 
         $this->validate([
             'newPassword' => ['required', 'string', Password::min(12), 'same:newPasswordConfirmation'],

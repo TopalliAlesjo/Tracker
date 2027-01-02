@@ -459,7 +459,7 @@ In views: `<x-formatted :text="$note->body" />`, or
 - **Statistics**: charts of opened/resolved per week and average days to resolve.
 - **Incoming email**: `php artisan tracker:mail-in < message.eml` (from fetchmail or the
   mail server) or a POST to `/mail/inbound` with `X-Tracker-Token`. Replies to
-  notifications become notes. Only emails authenticated by your own mail server count
+  notifications become notes, private when the issue has private notes the sender can see. Only emails authenticated by your own mail server count
   (Authentication-Results with DMARC, DKIM or SPF of the sender's domain;
   `TRACKER_MAIL_IN_AUTHSERV_ID`, mandatory: it is your server's name in that header).
   Automatic replies (holidays, receipts, failed deliveries) are ignored.

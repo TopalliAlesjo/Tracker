@@ -71,6 +71,9 @@ non replicato; **Diverso** = stesso scopo, comportamento diverso.
 | Registro modifiche, Rilasci e Tempo impiegato | Elencano tutto | Totali completi, ma al massimo 500 anomalie per versione (3.000 per pagina) e 1.000 nel tempo impiegato; il resto con «Visualizza anomalie» o il CSV | Prestazioni |
 | Copia di un'anomalia | Note con la data della copia (a scelta) | Note con le date originali, allegati copiati e immagini nel testo che puntano ai file della copia | Correttezza |
 | Risposte automatiche via email | Dipende dal plugin | Ignorate (ferie, ricevute, mancate consegne) | Solo Tracker |
+| Risposte via email alle note private | Dipende dal plugin | Se l'anomalia ha note private e il mittente può vederle, la risposta resta privata (si può rendere pubblica dalla pagina) | Sicurezza |
+| Campi personalizzati nelle copie | Copiati tutti | Copiati solo quelli che chi copia può leggere nell'anomalia di partenza | Sicurezza |
+| Valori di un filtro | Senza limite | Al massimo 1000 per campo | Sicurezza |
 | Etichette di un progetto | Non presenti | Spostando o copiando un'anomalia in un altro progetto non la seguono; le vede solo chi vede il progetto | Solo Tracker |
 | Conteggi e filtri | Allegati, autore delle note e relazioni contano anche ciò che l'utente non può aprire | Contano solo note, allegati e anomalie collegate che l'utente può leggere | Sicurezza |
 | Timeline | Eventi ricavati dalla cronologia | I file di note private non compaiono a chi non le legge; un file eliminato lo vede solo chi l'ha eliminato o chi legge le note private | Sicurezza |

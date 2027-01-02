@@ -62,8 +62,12 @@ final readonly class InboundMail
         try {
             $ticket = $this->replyTarget($user, $subject);
             if ($ticket !== null) {
-                $this->tickets->batch(function () use ($user, $ticket, $body, $files): void {
-                    $note = $this->tickets->addNote($user, $ticket, $body !== '' ? $body : __('(email senza testo)'));
+                // L'email non dice se risponde a una nota privata, e può citarla: se ce ne sono
+                // e il mittente le vede, la risposta resta privata (si può rendere pubblica dopo).
+                $private = ProjectPermissions::canViewPrivateNotes($user, $ticket->project)
+                    && $ticket->notes()->where('is_private', true)->exists();
+                $this->tickets->batch(function () use ($user, $ticket, $body, $files, $private): void {
+                    $note = $this->tickets->addNote($user, $ticket, $body !== '' ? $body : __('(email senza testo)'), $private);
                     $this->attach($user, $ticket, $files, $note);
                 });
 

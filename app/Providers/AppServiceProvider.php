@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Http\Middleware\EnsureActiveUser;
+use App\Http\Middleware\EnsurePasswordChanged;
+use App\Http\Middleware\EnsureTwoFactor;
 use App\Models\CustomField;
 use App\Models\Project;
 use App\Models\ProjectAccess;
@@ -26,6 +29,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -93,11 +97,15 @@ class AppServiceProvider extends ServiceProvider
             }
         });
 
-        // Un gate per ogni permesso dei ruoli, valutato sul ruolo generale dell'utente
+        // Livewire ripete sugli aggiornamenti solo i middleware che conosce: senza questi, da
+        // una pagina già aperta continuerebbe ad agire anche chi è stato disattivato.
+        Livewire::addPersistentMiddleware([EnsureActiveUser::class, EnsurePasswordChanged::class, EnsureTwoFactor::class]);
+
+        // Un gate per ogni permesso dei ruoli, valutato sul ruolo generale dell'utente attivo
         // (per i permessi nei singoli progetti si usa ProjectPermissions).
         foreach (Roles::PERMISSIONS as $permission) {
             if ($permission !== 'mcp.use') {
-                Gate::define($permission, static fn (User $user): bool => $user->hasPermission($permission));
+                Gate::define($permission, static fn (User $user): bool => $user->is_active && $user->hasPermission($permission));
             }
         }
         Gate::define('mcp.use', static fn (User $user): bool => config('tracker.mcp.enabled') && $user->is_active && $user->hasPermission('mcp.use'));

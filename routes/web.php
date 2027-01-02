@@ -52,7 +52,7 @@ use App\Livewire\Admin\UserEditor;
 use App\Livewire\Admin\UserList;
 use App\Livewire\Admin\WebhookManager;
 use App\Livewire\Install\Installer;
-use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Route;
 
 Route::livewire('/install', Installer::class)->name('install');
@@ -65,10 +65,10 @@ Route::middleware(EnsureInstalled::class)->group(function (): void {
     Route::get('/{page}.php', LegacyUrlController::class)->where('page', '[a-z_]+')->name('legacy');
 
     // Email in entrata inoltrate via HTTP (config/tracker/mail.php).
-    Route::post('/mail/inbound', InboundMailController::class)->middleware('throttle:60,1')->withoutMiddleware([ValidateCsrfToken::class])->name('mail.inbound');
+    Route::post('/mail/inbound', InboundMailController::class)->middleware('throttle:60,1')->withoutMiddleware([PreventRequestForgery::class])->name('mail.inbound');
 
     // Push da GitHub, GitLab o Gitea (config/tracker/git.php).
-    Route::post('/git/webhook', GitWebhookController::class)->middleware('throttle:60,1')->withoutMiddleware([ValidateCsrfToken::class])->name('git.webhook');
+    Route::post('/git/webhook', GitWebhookController::class)->middleware('throttle:60,1')->withoutMiddleware([PreventRequestForgery::class])->name('git.webhook');
 
     // Feed RSS: nome utente e chiave RSS al posto della sessione (issues_rss.php).
     Route::get('/rss/issues', [RssController::class, 'issues'])->middleware('throttle:60,1')->name('rss.issues');

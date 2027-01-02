@@ -42,6 +42,9 @@ final class IssueFilter
      */
     public const NOT_CLOSED = -4;
 
+    /** Valori accettati per campo: oltre, il filtro servirebbe solo a rallentare le pagine. */
+    public const MAX_VALUES = 1000;
+
     /** Campi a scelta multipla di interi. */
     private const INT_LISTS = ['project_id', 'status', 'handler_id', 'reporter_id', 'priority', 'severity', 'resolution', 'reproducibility', 'monitor_user_id', 'note_user_id', 'collaborator_id'];
 
@@ -180,7 +183,7 @@ final class IssueFilter
             if (array_key_exists($field, $input)) {
                 $values = array_values(array_unique(array_map('intval', array_filter((array) $input[$field], 'is_scalar'))));
                 // [qualsiasi] esclude gli altri valori; nessun valore vale [qualsiasi].
-                $filter[$field] = $values === [] || in_array(self::ANY, $values, true) ? [self::ANY] : $values;
+                $filter[$field] = $values === [] || in_array(self::ANY, $values, true) ? [self::ANY] : array_slice($values, 0, self::MAX_VALUES);
             }
         }
         if (in_array(self::NOT_CLOSED, (array) ($filter['status'] ?? []), true)) {
@@ -193,7 +196,7 @@ final class IssueFilter
         foreach (self::NAME_LISTS as $field) {
             if (array_key_exists($field, $input)) {
                 $values = array_values(array_unique(array_map('strval', array_filter((array) $input[$field], 'is_scalar'))));
-                $filter[$field] = in_array('0', $values, true) ? [] : array_values(array_filter($values, fn (string $v): bool => $v !== ''));
+                $filter[$field] = in_array('0', $values, true) ? [] : array_slice(array_values(array_filter($values, fn (string $v): bool => $v !== '')), 0, self::MAX_VALUES);
             }
         }
 
@@ -508,23 +511,37 @@ final class IssueFilter
             return null;
         }
 
-        $ids = [];
+        $roots = [];
         foreach ($values as $value) {
             if ($value === self::CURRENT) {
                 $current = CurrentProject::get($user);
                 if ($current === null) {
                     return null;
                 }
-                $ids[] = $current->id;
-                // Come nel vecchio tracker il progetto include i suoi sottoprogetti.
-                array_push($ids, ...self::descendants($current->id));
+                $roots[$current->id] = true;
             } elseif ($value > 0) {
-                $ids[] = $value;
-                array_push($ids, ...self::descendants($value));
+                $roots[$value] = true;
             }
         }
+        if ($roots === []) {
+            return [];
+        }
 
-        return array_values(array_unique($ids));
+        // Una sola lettura dell'albero, qualunque sia il numero di valori ricevuti.
+        /** @var array<int, int|null> $parents */
+        $parents = DB::table('projects')->pluck('parent_id', 'id')->all();
+        $found = array_intersect_key($roots, $parents);
+        // Come nel vecchio tracker il progetto include i suoi sottoprogetti.
+        do {
+            $before = count($found);
+            foreach ($parents as $id => $parent) {
+                if ($parent !== null && isset($found[$parent])) {
+                    $found[$id] = true;
+                }
+            }
+        } while (count($found) > $before);
+
+        return array_keys($found);
     }
 
     /**

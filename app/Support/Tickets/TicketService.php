@@ -832,8 +832,10 @@ final readonly class TicketService
             foreach ($ticket->tags()->usableIn($copy->project_id)->get() as $tag) {
                 $copy->tags()->syncWithoutDetaching([$tag->id => ['user_id' => $actor->id, 'created_at' => now()]]);
             }
-            // I campi personalizzati collegati anche al progetto di destinazione.
-            $linked = CustomFields::forProject($copy->project)->pluck('id')->all();
+            // I campi personalizzati collegati anche al progetto di destinazione, tra quelli che
+            // chi copia può leggere nell'originale (il ruolo può cambiare da un progetto all'altro).
+            $linked = CustomFields::forProject($copy->project)->pluck('id')
+                ->intersect(CustomFields::readable($actor, $ticket->project)->pluck('id'))->all();
             foreach ($ticket->customValues()->whereIn('custom_field_id', $linked)->get() as $value) {
                 CustomFieldValue::query()->create(['custom_field_id' => $value->custom_field_id, 'ticket_id' => $copy->id, 'value' => $value->value]);
             }

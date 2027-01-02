@@ -186,7 +186,10 @@ final class TicketController extends Controller
             'canUpload' => ProjectPermissions::can($user, $project, 'attachments.upload'),
             'tags' => Tag::query()->usableIn($project->id)->orderBy('name')->get(),
             'customFields' => CustomFields::editable($user, $project, 'report'),
-            'customValues' => $source !== null ? CustomFields::values($source) : [],
+            // Solo i valori che l'utente può leggere nell'anomalia di partenza.
+            'customValues' => $source !== null
+                ? array_intersect_key(CustomFields::values($source), CustomFields::readable($user, $source->project)->keyBy('id')->all())
+                : [],
         ]);
     }
 

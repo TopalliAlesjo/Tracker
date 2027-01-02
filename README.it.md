@@ -473,7 +473,8 @@ Codice in `app/Support/Formatting/TextFormatter.php`, opzioni in
 - **Sommario**: grafici di aperte/risolte per settimana e giorni medi per risolvere.
 - **Email in entrata**: `php artisan tracker:mail-in < messaggio.eml` (da
   fetchmail o dal server di posta) o POST su `/mail/inbound` con
-  `X-Tracker-Token`. Le risposte alle notifiche diventano note. Valgono solo le
+  `X-Tracker-Token`. Le risposte alle notifiche diventano note, private se
+  l'anomalia ha note private che il mittente può vedere. Valgono solo le
   email che il proprio server di posta ha autenticato (Authentication-Results con
   DMARC, DKIM o SPF del dominio del mittente; `TRACKER_MAIL_IN_AUTHSERV_ID`,
   obbligatorio: è il nome del proprio server in quell'intestazione). Le risposte
